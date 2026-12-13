@@ -1,0 +1,59 @@
+{
+  "source": "INCOIS_PFZ",
+  "advisory_id": "INCOIS-PFZ-TN-MANDAPAM-20261018",
+  "landing_centre": "Mandapam Fishing Harbour, Ramanathapuram District, Tamil Nadu",
+  "issued_at_utc": "2026-10-18T06:00:00Z",
+  "valid_from_utc": "2026-10-18T06:00:00Z",
+  "valid_until_utc": "2026-10-21T06:00:00Z",
+  "licensing": "Open Government Data (OGD) License - India",
+  "documentation_url": "https://incois.gov.in/portal/datainfo/pfz.jsp",
+  "sectors": [
+    {
+      "sector_id": "PFZ-MANDAPAM-SE-01",
+      "bearing_degrees": 115,
+      "bearing_cardinal": "ESE",
+      "distance_km": 18.5,
+      "depth_min_m": 25.0,
+      "depth_max_m": 42.0,
+      "center_latitude": 9.185,
+      "center_longitude": 79.345,
+      "boundary_polygon": [
+        [79.32, 9.16],
+        [79.37, 9.16],
+        [79.37, 9.21],
+        [79.32, 9.21],
+        [79.32, 9.16]
+      ],
+      "sst_gradient_celsius": 0.85,
+      "chlorophyll_gradient_mg_m3": 1.25,
+      "suitability_score": 0.82,
+      "target_species": ["Skipjack Tuna", "Indian Mackerel", "Sardinella longiceps (Oil Sardine)"],
+      "imbl_buffer_status": "SAFE_INDIAN_WATERS",
+      "distance_to_imbl_km": 11.2
+    },
+    {
+      "sector_id": "PFZ-PAMBAN-SOUTH-02",
+      "bearing_degrees": 180,
+      "bearing_cardinal": "S",
+      "distance_km": 24.0,
+      "depth_min_m": 35.0,
+      "depth_max_m": 60.0,
+      "center_latitude": 9.065,
+      "center_longitude": 79.225,
+      "boundary_polygon": [
+        [79.20, 9.04],
+        [79.25, 9.04],
+        [79.25, 9.09],
+        [79.20, 9.09],
+        [79.20, 9.04]
+      ],
+      "sst_gradient_celsius": 1.10,
+      "chlorophyll_gradient_mg_m3": 1.40,
+      "suitability_score": 0.88,
+      "target_species": ["Yellowfin Tuna", "Seer Fish (Vanjaram)", "Carangids"],
+      "imbl_buffer_status": "SAFE_INDIAN_WATERS",
+      "distance_to_imbl_km": 18.7
+    }
+  ],
+  "disclaimer": "INCOIS PFZ advisories identify oceanographic convergence zones (SST fronts and chlorophyll gradients) where pelagic fish are known to aggregate. Advisories do not guarantee catch quantity and must not be used to navigate into restricted or international maritime waters."
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aazhi.gov.in/schemas/v1/BoundaryProximityAlert.json",
+  "title": "BoundaryProximityAlert",
+  "description": "Geofence warning alert indicating proximity of a tracked vessel to an authoritative maritime boundary.",
+  "type": "object",
+  "required": [
+    "alert_id",
+    "vessel_id",
+    "boundary_id",
+    "estimated_distance_km",
+    "observation_timestamp",
+    "warning_threshold_km",
+    "alert_level",
+    "distance_uncertainty_km"
+  ],
+  "properties": {
+    "alert_id": { "type": "string" },
+    "vessel_id": { "type": "string" },
+    "boundary_id": { "type": "string" },
+    "estimated_distance_km": { "type": "number", "minimum": 0.0 },
+    "observation_timestamp": { "type": "string", "format": "date-time" },
+    "movement_bearing_deg": { "type": "number", "minimum": 0.0, "maximum": 360.0 },
+    "warning_threshold_km": { "type": "number", "minimum": 0.0 },
+    "alert_level": { "type": "string", "enum": ["CLEAR", "WARNING", "CRITICAL_VIOLATION"] },
+    "distance_uncertainty_km": { "type": "number", "minimum": 0.0 }
+  },
+  "additionalProperties": false
+}

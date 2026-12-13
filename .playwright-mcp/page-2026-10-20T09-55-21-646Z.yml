@@ -1,0 +1,340 @@
+- generic [ref=f12e3]:
+  - banner [ref=f12e4]:
+    - generic [ref=f12e5]:
+      - generic [aria-hidden] [ref=f12e6]: ஆழி
+      - generic [ref=f12e7]:
+        - heading "ஆழி (AAZHI)" [level=1] [ref=f12e437]
+        - paragraph [ref=f12e9]: கடல்சார் நுண்ணறிவு மற்றும் பாதுகாப்பு தளம்
+    - generic [ref=f12e10]:
+      - status [ref=f12e11]:
+        - generic [ref=f12e13]: healthy
+      - button "Switch to English" [active] [ref=f12e438] [cursor=pointer]:
+        - generic [ref=f12e15]: தமிழ்
+        - generic [ref=f12e16]: /
+        - generic [ref=f12e17]: English
+      - button "🔑 உள்நுழை" [ref=f12e439] [cursor=pointer]
+  - navigation "Main Navigation" [ref=f12e19]:
+    - link "கடல்சார் மேலோட்டம்" [ref=f12e440] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [aria-hidden] [ref=f12e21]: 📊
+    - link "சாத்தியமான மீன்பிடி மண்டலங்கள்" [ref=f12e441] [cursor=pointer]:
+      - /url: /fishing-zones
+      - generic [aria-hidden] [ref=f12e24]: 🐟
+    - link "படகு நடத்தை நுண்ணறிவு" [ref=f12e442] [cursor=pointer]:
+      - /url: /vessel-behaviour
+      - generic [aria-hidden] [ref=f12e27]: 🚤
+    - link "வானிலை & எச்சரிக்கைகள்" [ref=f12e443] [cursor=pointer]:
+      - /url: /ocean-intel
+      - generic [aria-hidden] [ref=f12e30]: 🌊
+    - link "ஆபத்து மதிப்பீடு" [ref=f12e444] [cursor=pointer]:
+      - /url: /risk-assessment
+      - generic [aria-hidden] [ref=f12e33]: ⚠️
+    - link "எல்லைக் கண்காணிப்பு (IMBL)" [ref=f12e445] [cursor=pointer]:
+      - /url: /border-intelligence
+      - generic [aria-hidden] [ref=f12e36]: 🛡️
+    - link "பயணத் திட்டம் & வழிகாட்டி" [ref=f12e446] [cursor=pointer]:
+      - /url: /route-planner
+      - generic [aria-hidden] [ref=f12e39]: 🧭
+    - link "அவசர உதவி & SOS" [ref=f12e447] [cursor=pointer]:
+      - /url: /emergency
+      - generic [aria-hidden] [ref=f12e42]: 🚨
+    - link "செயற்கை நுண்ணறிவு முகவர்கள்" [ref=f12e448] [cursor=pointer]:
+      - /url: /agent-activity
+      - generic [aria-hidden] [ref=f12e45]: 🤖
+    - link "ஆதாரங்கள் & தணிக்கை" [ref=f12e449] [cursor=pointer]:
+      - /url: /evidence-explanations
+      - generic [aria-hidden] [ref=f12e48]: 📑
+    - link "அறிவிப்புகள்" [ref=f12e450] [cursor=pointer]:
+      - /url: /notifications
+      - generic [aria-hidden] [ref=f12e51]: 🔔
+    - link "தரவு மூலங்கள்" [ref=f12e451] [cursor=pointer]:
+      - /url: /data-sources
+      - generic [aria-hidden] [ref=f12e54]: 🛰️
+    - link "அமைப்புகள்" [ref=f12e452] [cursor=pointer]:
+      - /url: /settings
+      - generic [aria-hidden] [ref=f12e57]: ⚙️
+  - main [ref=f12e59]:
+    - generic [ref=f12e61]:
+      - region "Marine Command Map" [ref=f12e62]:
+        - generic [ref=f12e64]:
+          - generic "Interactive Marine GIS Map" [ref=f12e65]:
+            - generic:
+              - generic:
+                - img:
+                  - generic:
+                    - generic [ref=f12e66] [cursor=pointer]
+                    - generic [ref=f12e67] [cursor=pointer]
+                    - generic [ref=f12e68] [cursor=pointer]
+                    - generic [ref=f12e69] [cursor=pointer]
+                    - generic [ref=f12e70] [cursor=pointer]
+                    - generic [ref=f12e71] [cursor=pointer]
+                    - generic [ref=f12e72] [cursor=pointer]
+                    - generic [ref=f12e73] [cursor=pointer]
+                    - generic [ref=f12e74] [cursor=pointer]
+                    - generic [ref=f12e75] [cursor=pointer]
+                    - generic [ref=f12e76] [cursor=pointer]
+                    - generic [ref=f12e77] [cursor=pointer]
+                    - generic [ref=f12e78] [cursor=pointer]
+                    - generic [ref=f12e79] [cursor=pointer]
+                    - generic [ref=f12e80] [cursor=pointer]
+                    - generic [ref=f12e81] [cursor=pointer]
+                    - generic [ref=f12e82] [cursor=pointer]
+                    - generic [ref=f12e83] [cursor=pointer]
+              - generic:
+                - button "88" [ref=f12e84] [cursor=pointer]
+                - button "81" [ref=f12e86] [cursor=pointer]
+                - button "74" [ref=f12e88] [cursor=pointer]
+                - button [ref=f12e90] [cursor=pointer]
+                - button [ref=f12e92] [cursor=pointer]
+                - button [ref=f12e94] [cursor=pointer]
+                - button [ref=f12e96] [cursor=pointer]
+                - button "0.18m/s" [ref=f12e98] [cursor=pointer]
+                - button "0.22m/s" [ref=f12e103] [cursor=pointer]
+                - button "0.15m/s" [ref=f12e108] [cursor=pointer]
+            - generic [ref=f12e113]:
+              - link "Leaflet" [ref=f12e114] [cursor=pointer]:
+                - /url: https://leafletjs.com
+              - text: "| Tiles © Esri — Esri, DeLorme, NAVTEQ"
+          - generic [ref=f12e119]:
+            - status [ref=f12e120]:
+              - generic [ref=f12e121]: ℹ️
+              - generic [ref=f12e122]: அங்கீகரிக்கப்பட்ட எல்லை மற்றும் மாதிரி தரவுகள் காட்டப்படுகின்றன. நேரலை செயற்கைக்கோள் இணைப்பு அமைக்கப்பட்டதும் நேரடி தரவு கிடைக்கும்.
+            - status [ref=f12e123]:
+              - generic [ref=f12e125]: நேரலை (ஓபன்-மெட்டியோ / இசிஎம்டபிள்யூஎஃப்)
+            - radiogroup "Observation Time Window" [ref=f12e126]:
+              - radio "நேரலை" [checked] [ref=f12e453] [cursor=pointer]
+              - radio "கடந்த 6 மணி" [ref=f12e454] [cursor=pointer]
+              - radio "கடந்த 24 மணி" [ref=f12e455] [cursor=pointer]
+              - radio "கடந்த 48 மணி" [ref=f12e456] [cursor=pointer]
+              - radio "கடந்த 7 நாட்கள்" [ref=f12e457] [cursor=pointer]
+          - generic "Marine Layer Controls" [ref=f12e132]:
+            - generic [ref=f12e133]:
+              - button "🛰️ கடல் வரைபட அடுக்குகள் (10)" [ref=f12e458] [cursor=pointer]:
+                - generic [ref=f12e135]: 🛰️
+                - generic [ref=f12e136]: கடல் வரைபட அடுக்குகள்
+                - generic [ref=f12e137]: (10)
+              - generic [ref=f12e138]:
+                - button "Reset Layers" [ref=f12e139] [cursor=pointer]: ↺
+                - button "▲" [expanded] [ref=f12e140] [cursor=pointer]
+            - generic [ref=f12e141]:
+              - button "அனைத்து அடுக்குகள்" [ref=f12e459] [cursor=pointer]
+              - button "கடலியல்" [ref=f12e460] [cursor=pointer]
+              - button "கடல்சார் பாதுகாப்பு" [ref=f12e461] [cursor=pointer]
+              - button "கப்பற்படை" [ref=f12e462] [cursor=pointer]
+              - button "சுற்றுச்சூழல்" [ref=f12e463] [cursor=pointer]
+            - textbox "அடுக்குகளைத் தேடு..." [ref=f12e464]
+            - group [ref=f12e149]:
+              - generic [ref=f12e150]:
+                - generic [ref=f12e151]:
+                  - button "கடல் சூழல் (அலைகள் & எழுச்சி)" [pressed] [ref=f12e465] [cursor=pointer]
+                  - generic [ref=f12e155]:
+                    - generic [ref=f12e156]: AVAILABLE
+                    - button "Layer Details" [ref=f12e157] [cursor=pointer]: ℹ
+                - generic [ref=f12e158]:
+                  - generic [ref=f12e159]: "வெளிப்படைத்தன்மை:"
+                  - slider "conditions opacity" [ref=f12e160] [cursor=pointer]: "1"
+                  - generic [ref=f12e161]: 100%
+              - generic [ref=f12e162]:
+                - generic [ref=f12e163]:
+                  - button "கடல் நீரோட்ட வெக்டர்கள்" [pressed] [ref=f12e466] [cursor=pointer]
+                  - generic [ref=f12e167]:
+                    - generic [ref=f12e168]: AVAILABLE
+                    - button "Layer Details" [ref=f12e169] [cursor=pointer]: ℹ
+                - generic [ref=f12e170]:
+                  - generic [ref=f12e171]: "வெளிப்படைத்தன்மை:"
+                  - slider "currents opacity" [ref=f12e172] [cursor=pointer]: "1"
+                  - generic [ref=f12e173]: 100%
+              - generic [ref=f12e174]:
+                - generic [ref=f12e175]:
+                  - button "சாத்தியமான மீன்பிடி மண்டலங்கள்" [pressed] [ref=f12e467] [cursor=pointer]
+                  - generic [ref=f12e179]:
+                    - generic [ref=f12e180]: CACHED_ONLY
+                    - button "Layer Details" [ref=f12e181] [cursor=pointer]: ℹ
+                - generic [ref=f12e182]:
+                  - generic [ref=f12e183]: "வெளிப்படைத்தன்மை:"
+                  - slider "pfz opacity" [ref=f12e184] [cursor=pointer]: "0.85"
+                  - generic [ref=f12e185]: 85%
+              - generic [ref=f12e186]:
+                - generic [ref=f12e187]:
+                  - button "இந்தியா-இலங்கை சர்வதேச எல்லை & 5 கி.மீ தாங்கல்" [pressed] [ref=f12e468] [cursor=pointer]
+                  - generic [ref=f12e191]:
+                    - generic [ref=f12e192]: AVAILABLE
+                    - button "Layer Details" [ref=f12e193] [cursor=pointer]: ℹ
+                - generic [ref=f12e194]:
+                  - generic [ref=f12e195]: "வெளிப்படைத்தன்மை:"
+                  - slider "boundary opacity" [ref=f12e196] [cursor=pointer]: "1"
+                  - generic [ref=f12e197]: 100%
+              - generic [ref=f12e198]:
+                - generic [ref=f12e199]:
+                  - button "கடல் மேற்பரப்பு வெப்பநிலை நிலையங்கள்" [pressed] [ref=f12e469] [cursor=pointer]
+                  - generic [ref=f12e203]:
+                    - generic [ref=f12e204]: CACHED_ONLY
+                    - button "Layer Details" [ref=f12e205] [cursor=pointer]: ℹ
+                - generic [ref=f12e206]:
+                  - generic [ref=f12e207]: "வெளிப்படைத்தன்மை:"
+                  - slider "sst opacity" [ref=f12e208] [cursor=pointer]: "0.8"
+                  - generic [ref=f12e209]: 80%
+              - generic [ref=f12e210]:
+                - generic [ref=f12e211]:
+                  - button "பச்சைய செறிவு அவதானிப்புகள்" [pressed] [ref=f12e470] [cursor=pointer]
+                  - generic [ref=f12e215]:
+                    - generic [ref=f12e216]: CACHED_ONLY
+                    - button "Layer Details" [ref=f12e217] [cursor=pointer]: ℹ
+                - generic [ref=f12e218]:
+                  - generic [ref=f12e219]: "வெளிப்படைத்தன்மை:"
+                  - slider "chlorophyll opacity" [ref=f12e220] [cursor=pointer]: "0.8"
+                  - generic [ref=f12e221]: 80%
+              - generic [ref=f12e222]:
+                - generic [ref=f12e223]:
+                  - button "படகு டெலிமெட்ரி & இயக்க வலைப்பின்னல்" [pressed] [ref=f12e471] [cursor=pointer]
+                  - generic [ref=f12e227]:
+                    - generic [ref=f12e228]: AVAILABLE
+                    - button "Layer Details" [ref=f12e229] [cursor=pointer]: ℹ
+                - generic [ref=f12e230]:
+                  - generic [ref=f12e231]: "வெளிப்படைத்தன்மை:"
+                  - slider "vessels opacity" [ref=f12e232] [cursor=pointer]: "1"
+                  - generic [ref=f12e233]: 100%
+              - generic [ref=f12e234]:
+                - generic [ref=f12e235]:
+                  - button "கடல் அபாயங்கள் & முன்கூட்டிய எச்சரிக்கைகள்" [pressed] [ref=f12e472] [cursor=pointer]
+                  - generic [ref=f12e239]:
+                    - generic [ref=f12e240]: AVAILABLE
+                    - button "Layer Details" [ref=f12e241] [cursor=pointer]: ℹ
+                - generic [ref=f12e242]:
+                  - generic [ref=f12e243]: "வெளிப்படைத்தன்மை:"
+                  - slider "hazards opacity" [ref=f12e244] [cursor=pointer]: "0.85"
+                  - generic [ref=f12e245]: 85%
+              - generic [ref=f12e246]:
+                - generic [ref=f12e247]:
+                  - button "ஆழ்கடல் சமதளக் கோடுகள்" [pressed] [ref=f12e473] [cursor=pointer]
+                  - generic [ref=f12e251]:
+                    - generic [ref=f12e252]: AVAILABLE
+                    - button "Layer Details" [ref=f12e253] [cursor=pointer]: ℹ
+                - generic [ref=f12e254]:
+                  - generic [ref=f12e255]: "வெளிப்படைத்தன்மை:"
+                  - slider "bathymetry opacity" [ref=f12e256] [cursor=pointer]: "0.7"
+                  - generic [ref=f12e257]: 70%
+              - generic [ref=f12e258]:
+                - generic [ref=f12e259]:
+                  - button "அடர் கடல் வரைபடத் தளம்" [pressed] [ref=f12e474] [cursor=pointer]
+                  - generic [ref=f12e263]:
+                    - generic [ref=f12e264]: AVAILABLE
+                    - button "Layer Details" [ref=f12e265] [cursor=pointer]: ℹ
+                - generic [ref=f12e266]:
+                  - generic [ref=f12e267]: "வெளிப்படைத்தன்மை:"
+                  - slider "basemap opacity" [ref=f12e268] [cursor=pointer]: "1"
+                  - generic [ref=f12e269]: 100%
+          - generic [ref=f12e270]:
+            - button "Zoom In" [ref=f12e271] [cursor=pointer]:
+              - generic [ref=f12e272]: +
+            - button "Zoom Out" [ref=f12e273] [cursor=pointer]:
+              - generic [ref=f12e274]: −
+            - button "Reset Map View" [ref=f12e275] [cursor=pointer]:
+              - generic [ref=f12e276]: 🎯
+            - button "Fit Bounds to Data" [ref=f12e277] [cursor=pointer]:
+              - generic [ref=f12e278]: ⛶
+          - generic "Map Legend" [ref=f12e279]:
+            - button "📋 வரைபட விளக்கம் ▲" [ref=f12e475] [cursor=pointer]:
+              - generic [ref=f12e281]:
+                - generic [ref=f12e282]: 📋
+                - generic [ref=f12e283]: வரைபட விளக்கம்
+              - button "▲" [ref=f12e284]
+            - generic [ref=f12e285]:
+              - generic [ref=f12e286]: கடல் நிலைமைகள் (அலைகள் & நீரோட்டம்) (Waves & Swell)
+              - generic [ref=f12e289]: கடல் நீரோட்டம் & நகர்வு (Flow Direction & Speed)
+              - generic [ref=f12e292]: மீன்பிடி வாய்ப்பு மண்டலங்கள் (Suitability 0-100)
+              - generic [ref=f12e295]: India-Sri Lanka IMBL (1974/1976 Treaties)
+              - generic [ref=f12e298]: 5 km Geofence Warning Buffer Corridor
+              - generic [ref=f12e301]: Vessel (Fishing Pattern Activity)
+              - generic [ref=f12e304]: Vessel (Transit Navigation Channel)
+              - generic [ref=f12e307]: Bathymetry Contours (10m, 20m, 50m, 100m)
+      - region "Contextual Intelligence" [ref=f12e344]:
+        - complementary "Marine Intelligence Panel" [ref=f12e346]:
+          - generic [ref=f12e347]:
+            - generic [ref=f12e348]:
+              - generic [ref=f12e349]: 🧭
+              - heading "மீன்பிடி மண்டலங்கள்" [level=2] [ref=f12e476]
+            - button "▶" [expanded] [ref=f12e351] [cursor=pointer]
+          - tablist [ref=f12e352]:
+            - tab "🐟 PFZ" [selected] [ref=f12e353] [cursor=pointer]:
+              - generic [ref=f12e354]: 🐟
+              - generic [ref=f12e355]: PFZ
+            - tab "🌊 சூழல்" [ref=f12e477] [cursor=pointer]:
+              - generic [ref=f12e357]: 🌊
+              - generic [ref=f12e358]: சூழல்
+            - tab "🚤 படகு" [ref=f12e478] [cursor=pointer]:
+              - generic [ref=f12e360]: 🚤
+              - generic [ref=f12e361]: படகு
+            - tab "⚠️ எச்சரிக்கை" [ref=f12e479] [cursor=pointer]:
+              - generic [ref=f12e363]: ⚠️
+              - generic [ref=f12e364]: எச்சரிக்கை
+            - tab "🤖 AI" [ref=f12e365] [cursor=pointer]:
+              - generic [ref=f12e366]: 🤖
+              - generic [ref=f12e367]: AI
+            - tab "📑 ஆதாரம்" [ref=f12e480] [cursor=pointer]:
+              - generic [ref=f12e369]: 📑
+              - generic [ref=f12e370]: ஆதாரம்
+          - generic [ref=f12e372]:
+            - generic [ref=f12e373]:
+              - generic [ref=f12e374]: ℹ️
+              - paragraph [ref=f12e375]: இந்த மதிப்பீடு சுற்றுச்சூழல் பொருத்தத்தை குறிக்கிறது, மீன் பிடிப்புக்கான உத்தரவாதம் அல்ல.
+            - generic [ref=f12e376]:
+              - button "மண்டபம் தென்கிழக்கு" [ref=f12e481] [cursor=pointer]:
+                - generic [ref=f12e378]:
+                  - generic [ref=f12e379]: "#1"
+                  - generic [ref=f12e380]: மண்டபம் தென்கிழக்கு
+                  - generic [ref=f12e381]: "0.88"
+                - generic [ref=f12e382]:
+                  - generic [ref=f12e383]: ⚓ மண்டபம் மீன்பிடி தளம்
+                  - generic [ref=f12e384]: 🧭 18.5 km (145°)
+                  - generic [ref=f12e385]: 🌊 22m
+                - generic [ref=f12e386]:
+                  - generic [ref=f12e482]: மத்தி
+                  - generic [ref=f12e483]: கானாங்கெளுத்தி
+                  - generic [ref=f12e484]: சூரை
+                  - generic [ref=f12e485]: காரை
+                - generic [ref=f12e391]:
+                  - generic [ref=f12e486]: ✦ வெப்பநிலை முகப்பு
+                  - generic [ref=f12e487]: ✦ பச்சைய செறிவு நீர் சுழற்சி
+                - generic [ref=f12e394]:
+                  - generic [ref=f12e395]: INCOIS PFZ Advisory Bulletin
+                  - generic [ref=f12e396]: 2026-10-18
+              - button "தூத்துக்குடி ஆழ்கடல்" [ref=f12e488] [cursor=pointer]:
+                - generic [ref=f12e398]:
+                  - generic [ref=f12e399]: "#2"
+                  - generic [ref=f12e400]: தூத்துக்குடி ஆழ்கடல்
+                  - generic [ref=f12e401]: "0.81"
+                - generic [ref=f12e402]:
+                  - generic [ref=f12e403]: ⚓ தூத்துக்குடி புதிய மீன்பிடி துறைமுகம்
+                  - generic [ref=f12e404]: 🧭 28 km (110°)
+                  - generic [ref=f12e405]: 🌊 45m
+                - generic [ref=f12e406]:
+                  - generic [ref=f12e489]: வஞ்சிரம்
+                  - generic [ref=f12e490]: வாளை
+                  - generic [ref=f12e491]: மஞ்சள் துடுப்பு சூரை
+                - generic [ref=f12e410]:
+                  - generic [ref=f12e492]: ✦ கடல் சுழல் வெளிவட்டம்
+                  - generic [ref=f12e493]: ✦ கண்டத்திட்டு ஏற்றம்
+                - generic [ref=f12e413]:
+                  - generic [ref=f12e414]: INCOIS PFZ Advisory Bulletin
+                  - generic [ref=f12e415]: 2026-10-18
+              - button "நாகப்பட்டினம் கண்டத்திட்டு" [ref=f12e494] [cursor=pointer]:
+                - generic [ref=f12e417]:
+                  - generic [ref=f12e418]: "#3"
+                  - generic [ref=f12e419]: நாகப்பட்டினம் கண்டத்திட்டு
+                  - generic [ref=f12e420]: "0.74"
+                - generic [ref=f12e421]:
+                  - generic [ref=f12e422]: ⚓ நாகப்பட்டினம் துறைமுக தளம்
+                  - generic [ref=f12e423]: 🧭 22 km (85°)
+                  - generic [ref=f12e424]: 🌊 35m
+                - generic [ref=f12e425]:
+                  - generic [ref=f12e495]: வவ்வால்
+                  - generic [ref=f12e496]: இலிஷா
+                  - generic [ref=f12e497]: சங்கரா
+                - generic [ref=f12e429]: ✦ பச்சைய செறிவு முகப்பு
+                - generic [ref=f12e431]:
+                  - generic [ref=f12e432]: INCOIS PFZ Advisory Bulletin
+                  - generic [ref=f12e433]: 2026-10-18
+  - contentinfo [ref=f12e434]:
+    - paragraph [ref=f12e435]: "ஸ்மார்ட் இந்தியா ஹேக்கத்தான் 2026 — விண்வெளி தொழில்நுட்பம் | Problem Statement: SIH26176 | Team Techno Titans"
+    - paragraph [ref=f12e436]: Phase 3 Backend, PostgreSQL/PostGIS, Authentication & Audit Layer Active

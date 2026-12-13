@@ -1,0 +1,573 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AAZHI Marine Intelligence & Safety Platform API",
+    "version": "1.0.0",
+    "description": "Unified API contract for AAZHI Agentic Marine Intelligence & Safety Platform (SIH26176).",
+    "contact": {
+      "name": "Techno Titans",
+      "email": "technotitans@sih.gov.in"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:5000",
+      "description": "Local API Gateway (Node.js/Express)"
+    },
+    {
+      "url": "http://127.0.0.1:8000",
+      "description": "Local AI Microservice (Python/FastAPI)"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Process Liveness Probe",
+        "description": "Returns 200 when the service process is up and running.",
+        "responses": {
+          "200": {
+            "description": "Process is healthy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ready": {
+      "get": {
+        "summary": "Service Readiness Probe",
+        "description": "Checks critical underlying dependencies (database, AI service, external data adapters).",
+        "responses": {
+          "200": {
+            "description": "Service is ready to handle traffic",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "One or more critical dependencies are unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/system/info": {
+      "get": {
+        "summary": "Platform Version & Capability Metadata",
+        "description": "Returns current version, API spec version, and enabled platform capability flags without exposing secrets.",
+        "responses": {
+          "200": {
+            "description": "System capabilities metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemInfoResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "summary": "Register New Maritime Stakeholder",
+        "description": "Registers a new user account with hashed password credentials.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email", "fullName", "password"],
+                "properties": {
+                  "email": { "type": "string", "format": "email" },
+                  "fullName": { "type": "string" },
+                  "password": { "type": "string", "minLength": 8 },
+                  "role": { "type": "string", "enum": ["FISHERMAN", "RESEARCHER", "AUTHORITY", "ADMIN"], "default": "FISHERMAN" },
+                  "preferredLanguage": { "type": "string", "enum": ["ta", "en"], "default": "ta" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "User created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "user": { "$ref": "#/components/schemas/User" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "Validation error" },
+          "409": { "description": "Email already registered" }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "summary": "Authenticate User Session",
+        "description": "Authenticates user credentials, sets secure HttpOnly session cookie, and returns user profile.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email", "password"],
+                "properties": {
+                  "email": { "type": "string", "format": "email" },
+                  "password": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authenticated successfully",
+            "headers": {
+              "Set-Cookie": {
+                "description": "Secure HttpOnly session cookie",
+                "schema": { "type": "string" }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "token": { "type": "string" },
+                        "user": { "$ref": "#/components/schemas/User" },
+                        "expiresAt": { "type": "string", "format": "date-time" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "Invalid credentials or account locked" }
+        }
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "summary": "Terminate Session",
+        "description": "Revokes active server-side session and clears session cookie.",
+        "responses": {
+          "200": {
+            "description": "Logged out successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "message": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "summary": "Current Session Profile",
+        "description": "Returns authenticated user profile for the active session.",
+        "security": [{ "cookieAuth": [] }, { "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Authenticated user profile",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "user": { "$ref": "#/components/schemas/User" },
+                        "session": { "$ref": "#/components/schemas/Session" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "Authentication required or session expired" }
+        }
+      }
+    },
+    "/api/v1/audit/logs": {
+      "get": {
+        "summary": "Query Audit Log Entries",
+        "description": "Returns append-only audit trail records. Restricted to ADMIN and AUTHORITY roles.",
+        "security": [{ "cookieAuth": [] }, { "bearerAuth": [] }],
+        "parameters": [
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 50 } },
+          { "name": "offset", "in": "query", "schema": { "type": "integer", "default": 0 } },
+          { "name": "eventType", "in": "query", "schema": { "type": "string" } },
+          { "name": "actorId", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated audit trail records",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "data": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/AuditEvent" }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "count": { "type": "integer" },
+                        "limit": { "type": "integer" },
+                        "offset": { "type": "integer" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "Authentication required" },
+          "403": { "description": "Forbidden: Requires ADMIN or AUTHORITY role" }
+        }
+      }
+    },
+    "/api/v1/users": {
+      "get": {
+        "summary": "List Stakeholders",
+        "description": "Returns registered users. Restricted to ADMIN and AUTHORITY roles.",
+        "security": [{ "cookieAuth": [] }, { "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "List of user accounts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "data": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/User" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": { "description": "Access forbidden" }
+        }
+      }
+    },
+    "/api/v1/users/{id}": {
+      "get": {
+        "summary": "Get Stakeholder By ID",
+        "description": "Returns user profile. Allowed for own profile or ADMIN.",
+        "security": [{ "cookieAuth": [] }, { "bearerAuth": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "User profile",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "data": { "$ref": "#/components/schemas/User" }
+                  }
+                }
+              }
+            }
+          },
+          "403": { "description": "Access denied to other user profile" },
+          "404": { "description": "User not found" }
+        }
+      }
+    },
+    "/api/v1/marine/observations": {
+      "get": {
+        "summary": "List Marine Observations",
+        "description": "Returns verified satellite and gridded oceanographic observations (wave height, currents, SST, chlorophyll) with spatial, variable, and freshness filters.",
+        "parameters": [
+          { "name": "source_id", "in": "query", "schema": { "type": "string" } },
+          { "name": "variable", "in": "query", "schema": { "type": "string" } },
+          { "name": "freshness", "in": "query", "schema": { "type": "string", "enum": ["LIVE", "CACHED", "STALE", "DEMO", "UNAVAILABLE"] } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 50 } },
+          { "name": "offset", "in": "query", "schema": { "type": "integer", "default": 0 } }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of marine observations with data provenance metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "data": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/MarineObservation" }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "count": { "type": "integer" },
+                        "limit": { "type": "integer" },
+                        "offset": { "type": "integer" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/marine/providers": {
+      "get": {
+        "summary": "List Marine Data Providers & Live Status",
+        "description": "Returns status, licensing, documentation URLs, and known limitations for all external marine data providers (Open-Meteo, INCOIS, MOSDAC, Copernicus).",
+        "responses": {
+          "200": {
+            "description": "List of provider statuses",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "provider_id": { "type": "string" },
+                          "name": { "type": "string" },
+                          "status": { "type": "string" },
+                          "freshness_status": { "type": "string" },
+                          "last_retrieval_at": { "type": "string" },
+                          "licensing": { "type": "string" },
+                          "documentation_url": { "type": "string" },
+                          "capabilities": { "type": "array", "items": { "type": "string" } },
+                          "known_limitations": { "type": "string" }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/marine/ingest": {
+      "post": {
+        "summary": "Trigger Marine Data Ingestion Run",
+        "description": "Triggers an ingestion run for a designated provider adapter. Protected: requires ADMIN or AUTHORITY role.",
+        "security": [{ "cookieAuth": [] }, { "bearerAuth": [] }],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "provider_id": { "type": "string", "default": "OPEN_METEO_MARINE" },
+                  "lat": { "type": "number", "default": 9.28 },
+                  "lon": { "type": "number", "default": 79.12 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Ingestion run initiated or executed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "run_id": { "type": "string" },
+                        "provider_id": { "type": "string" },
+                        "dataset_id": { "type": "string" },
+                        "records_received": { "type": "integer" },
+                        "records_accepted": { "type": "integer" },
+                        "records_rejected": { "type": "integer" },
+                        "records_skipped": { "type": "integer" },
+                        "status": { "type": "string" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "Authentication required" },
+          "403": { "description": "Forbidden: Requires ADMIN or AUTHORITY role" }
+        }
+      }
+    },
+    "/api/v1/marine/ingest/status": {
+      "get": {
+        "summary": "Check Marine Ingestion Status",
+        "description": "Returns status of recent ingestion runs and counts.",
+        "responses": {
+          "200": {
+            "description": "Recent ingestion summary",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "data": { "type": "object" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "cookieAuth": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "aazhi_session"
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "HealthResponse": {
+        "type": "object",
+        "required": ["status", "service", "uptimeSeconds", "timestamp"],
+        "properties": {
+          "status": { "type": "string", "enum": ["healthy", "degraded"] },
+          "service": { "type": "string" },
+          "uptimeSeconds": { "type": "number" },
+          "timestamp": { "type": "string", "format": "date-time" }
+        }
+      },
+      "ReadinessResponse": {
+        "type": "object",
+        "required": ["ready", "status", "timestamp", "dependencies"],
+        "properties": {
+          "ready": { "type": "boolean" },
+          "status": { "type": "string", "enum": ["ready", "not_ready"] },
+          "timestamp": { "type": "string", "format": "date-time" },
+          "dependencies": { "type": "object" }
+        }
+      },
+      "SystemInfoResponse": {
+        "type": "object",
+        "required": ["application", "version", "environment", "apiVersion", "runtime", "capabilities"],
+        "properties": {
+          "application": { "type": "string" },
+          "version": { "type": "string" },
+          "environment": { "type": "string" },
+          "apiVersion": { "type": "string" },
+          "runtime": { "type": "object" },
+          "capabilities": { "type": "object" }
+        }
+      },
+      "User": {
+        "$ref": "../json-schema/User.json"
+      },
+      "Session": {
+        "$ref": "../json-schema/Session.json"
+      },
+      "AuditEvent": {
+        "$ref": "../json-schema/AuditEvent.json"
+      },
+      "MarineObservation": {
+        "$ref": "../json-schema/MarineObservation.json"
+      },
+      "PFZCandidate": {
+        "$ref": "../json-schema/PFZCandidate.json"
+      },
+      "VesselActivityObservation": {
+        "$ref": "../json-schema/VesselActivityObservation.json"
+      },
+      "VesselActivityCell": {
+        "$ref": "../json-schema/VesselActivityCell.json"
+      },
+      "HazardAlert": {
+        "$ref": "../json-schema/HazardAlert.json"
+      },
+      "MaritimeBoundary": {
+        "$ref": "../json-schema/MaritimeBoundary.json"
+      },
+      "BoundaryProximityAlert": {
+        "$ref": "../json-schema/BoundaryProximityAlert.json"
+      },
+      "RoutePlan": {
+        "$ref": "../json-schema/RoutePlan.json"
+      },
+      "AgentRun": {
+        "$ref": "../json-schema/AgentRun.json"
+      },
+      "SMSMessage": {
+        "$ref": "../json-schema/SMSMessage.json"
+      }
+    }
+  }
+}

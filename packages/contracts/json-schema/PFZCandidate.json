@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aazhi.gov.in/schemas/v1/PFZCandidate.json",
+  "title": "PFZCandidate",
+  "description": "Potential Fishing Zone candidate zone with oceanographic suitability index and evidence trail.",
+  "type": "object",
+  "required": [
+    "candidate_id",
+    "geometry",
+    "environmental_suitability_score",
+    "score_definition",
+    "model_version",
+    "evidence_references",
+    "data_freshness_hours",
+    "confidence_level",
+    "safety_status"
+  ],
+  "properties": {
+    "candidate_id": { "type": "string" },
+    "geometry": {
+      "type": "object",
+      "required": ["type", "coordinates"],
+      "properties": {
+        "type": { "type": "string", "enum": ["Polygon", "MultiPolygon", "Point"] },
+        "coordinates": { "type": "array" }
+      }
+    },
+    "environmental_suitability_score": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Suitability index (not an uncalibrated probability of catch success)"
+    },
+    "score_definition": { "type": "string" },
+    "model_version": { "type": "string" },
+    "evidence_references": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "data_freshness_hours": { "type": "number", "minimum": 0.0 },
+    "confidence_level": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] },
+    "safety_status": { "type": "string", "enum": ["SAFE", "WARNING", "CRITICAL_HAZARD"] },
+    "limitations": { "type": "string" }
+  },
+  "additionalProperties": false
+}

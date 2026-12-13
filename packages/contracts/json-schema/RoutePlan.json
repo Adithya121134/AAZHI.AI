@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aazhi.gov.in/schemas/v1/RoutePlan.json",
+  "title": "RoutePlan",
+  "description": "Optimized vessel navigation path with hazard risk assessment and maritime boundary clearance.",
+  "type": "object",
+  "required": [
+    "route_id",
+    "origin",
+    "destination",
+    "waypoints",
+    "route_geometry",
+    "planned_departure",
+    "estimated_distance_nm",
+    "estimated_duration_hours",
+    "risk_assessment_score",
+    "boundary_clearance",
+    "assumptions_and_limitations"
+  ],
+  "properties": {
+    "route_id": { "type": "string" },
+    "origin": {
+      "type": "object",
+      "required": ["latitude", "longitude"],
+      "properties": {
+        "latitude": { "type": "number", "minimum": -90.0, "maximum": 90.0 },
+        "longitude": { "type": "number", "minimum": -180.0, "maximum": 180.0 }
+      }
+    },
+    "destination": {
+      "type": "object",
+      "required": ["latitude", "longitude"],
+      "properties": {
+        "latitude": { "type": "number", "minimum": -90.0, "maximum": 90.0 },
+        "longitude": { "type": "number", "minimum": -180.0, "maximum": 180.0 }
+      }
+    },
+    "waypoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["latitude", "longitude"],
+        "properties": {
+          "latitude": { "type": "number" },
+          "longitude": { "type": "number" }
+        }
+      }
+    },
+    "route_geometry": {
+      "type": "object",
+      "required": ["type", "coordinates"],
+      "properties": {
+        "type": { "type": "string", "enum": ["LineString"] },
+        "coordinates": { "type": "array" }
+      }
+    },
+    "planned_departure": { "type": "string", "format": "date-time" },
+    "planned_return": { "type": "string", "format": "date-time" },
+    "estimated_distance_nm": { "type": "number", "minimum": 0.0 },
+    "estimated_duration_hours": { "type": "number", "minimum": 0.0 },
+    "risk_assessment_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "boundary_clearance": { "type": "boolean" },
+    "assumptions_and_limitations": { "type": "string" }
+  },
+  "additionalProperties": false
+}

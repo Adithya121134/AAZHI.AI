@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aazhi.gov.in/schemas/v1/DistressIncident.json",
+  "title": "DistressIncident",
+  "description": "Authoritative distress incident record for maritime search, rescue, and emergency management.",
+  "type": "object",
+  "required": [
+    "incident_id",
+    "incident_type",
+    "severity",
+    "status",
+    "description",
+    "reported_at",
+    "is_location_unknown",
+    "status_history"
+  ],
+  "properties": {
+    "incident_id": {
+      "type": "string",
+      "description": "Unique incident identifier (e.g. INC-20261020-001)"
+    },
+    "incident_type": {
+      "type": "string",
+      "enum": [
+        "VESSEL_CAPSIZED",
+        "ENGINE_FAILURE",
+        "MEDICAL_EMERGENCY",
+        "MAN_OVERBOARD",
+        "COLLISION",
+        "PIRACY_SECURITY",
+        "FIRE_EXPLOSION",
+        "OTHER"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["CRITICAL", "HIGH", "MODERATE", "LOW"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["REPORTED", "ACKNOWLEDGED", "RESPONDING", "RESOLVED", "CANCELLED"]
+    },
+    "latitude": {
+      "type": ["number", "null"],
+      "minimum": -90.0,
+      "maximum": 90.0
+    },
+    "longitude": {
+      "type": ["number", "null"],
+      "minimum": -180.0,
+      "maximum": 180.0
+    },
+    "is_location_unknown": {
+      "type": "boolean"
+    },
+    "location_description": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "reported_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reporter_id": {
+      "type": "string"
+    },
+    "reporter_role": {
+      "type": "string"
+    },
+    "reporter_masked": {
+      "type": "string"
+    },
+    "people_affected": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "communication_method": {
+      "type": "string",
+      "enum": ["VHF_RADIO", "CELLULAR_SMS", "SATELLITE_EPIRB", "PORTAL_REPORT", "OTHER"]
+    },
+    "status_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["status", "changed_at", "changed_by"],
+        "properties": {
+          "status": { "type": "string" },
+          "changed_at": { "type": "string", "format": "date-time" },
+          "changed_by": { "type": "string" },
+          "role": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "dispatch_metadata": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

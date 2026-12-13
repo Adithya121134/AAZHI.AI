@@ -1,0 +1,311 @@
+<div class="map-viewport-wrapper">
+  <!-- Leaflet Map Canvas Element -->
+  <div #mapContainer class="leaflet-map-canvas" id="marine-map-container" tabindex="0" aria-label="Interactive Marine GIS Map"></div>
+
+  <!-- Viewport Query Activity Indicator -->
+  @if (isQueryingViewport()) {
+    <div class="viewport-loading-indicator" role="status" aria-live="polite">
+      <span class="loading-spinner"></span>
+      <span class="loading-text">{{ 'map.refreshing_observations' | t }}</span>
+    </div>
+  }
+
+  <!-- Top Banners & Time Window Controls -->
+  <div class="top-controls-container">
+    <!-- Operational Notice Banner -->
+    <div class="glass-panel fixture-notice-banner" role="status">
+      <span class="notice-icon">ℹ️</span>
+      <span class="notice-text">{{ 'map.sample_fixture_note' | t }}</span>
+    </div>
+
+    <!-- Live Marine Freshness Badge -->
+    <div class="glass-panel freshness-badge" [attr.data-status]="api.marineFreshness()" role="status">
+      <span class="freshness-dot"></span>
+      <span class="freshness-text">
+        @if (api.marineFreshness() === 'LIVE') {
+          {{ 'map.freshness_live' | t }}
+        } @else if (api.marineFreshness() === 'CACHED') {
+          {{ 'map.freshness_cached' | t }}
+        } @else {
+          {{ 'map.freshness_demo' | t }}
+        }
+      </span>
+    </div>
+
+    <!-- Time Window Selector Pills -->
+    <div class="glass-panel time-window-selector" role="radiogroup" aria-label="Observation Time Window">
+      @for (tw of layerManager.timeWindows; track tw.id) {
+        <button
+          type="button"
+          class="time-pill-btn"
+          [class.active]="layerManager.activeTimeWindow() === tw.id"
+          (click)="onTimeWindowChange(tw.id)"
+          [attr.aria-checked]="layerManager.activeTimeWindow() === tw.id"
+          role="radio">
+          {{ i18n.isTamil() ? tw.labelTa : tw.labelEn }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Floating Layer Control Panel (Top-Left) -->
+  <div class="glass-panel layer-control-card" [class.collapsed]="!isLayerPanelExpanded()" aria-label="Marine Layer Controls">
+    <div class="layer-control-header">
+      <div class="header-left" (click)="toggleLayerPanel()" role="button" tabindex="0" (keydown.enter)="toggleLayerPanel()">
+        <span class="layer-icon">🛰️</span>
+        <span class="layer-title">{{ 'map.layers' | t }}</span>
+        <span class="layer-count-badge">({{ layerManager.activeLayerCount() }})</span>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="action-icon-btn" (click)="resetAllLayers()" [title]="'map.reset_layers' | t" aria-label="Reset Layers">
+          ↺
+        </button>
+        <button type="button" class="action-icon-btn" (click)="toggleLayerPanel()" [attr.aria-expanded]="isLayerPanelExpanded()" [title]="isLayerPanelExpanded() ? 'Collapse' : 'Expand'">
+          {{ isLayerPanelExpanded() ? '▲' : '▼' }}
+        </button>
+      </div>
+    </div>
+
+    @if (isLayerPanelExpanded()) {
+      <!-- Category Filter Tabs -->
+      <div class="category-tabs-container">
+        @for (cat of layerManager.categories; track cat.id) {
+          <button
+            type="button"
+            class="category-tab-btn"
+            [class.active]="layerManager.selectedCategory() === cat.id"
+            (click)="onCategorySelect(cat.id)">
+            {{ i18n.isTamil() ? cat.labelTa : cat.labelEn }}
+          </button>
+        }
+      </div>
+
+      <!-- Search Input -->
+      <div class="layer-search-box">
+        <input
+          type="text"
+          class="layer-search-input"
+          [placeholder]="i18n.isTamil() ? 'அடுக்குகளைத் தேடு...' : 'Search layers...'"
+          (input)="onSearchInput($event)"
+          [value]="layerManager.searchQuery()" />
+      </div>
+
+      <!-- Layer Toggles List -->
+      <div class="layer-toggles-list" role="group">
+        @for (layer of layerManager.filteredLayers(); track layer.id) {
+          <div class="layer-item-wrapper" [class.layer-disabled]="layer.availability === 'UNAVAILABLE'">
+            <div class="layer-main-row">
+              <button
+                type="button"
+                class="layer-toggle-btn"
+                [class.active]="layer.visible"
+                [disabled]="layer.availability === 'UNAVAILABLE'"
+                (click)="toggleLayer(layer.id)"
+                [attr.aria-pressed]="layer.visible">
+                <span class="toggle-indicator" [style.background-color]="layer.color" [class.indicator-glow]="layer.visible"></span>
+                <span class="toggle-label">{{ i18n.isTamil() ? layer.nameTa : layer.nameEn }}</span>
+              </button>
+
+              <div class="layer-status-badges">
+                <span class="availability-badge" [attr.data-avail]="layer.availability">
+                  {{ layer.availability }}
+                </span>
+                <button
+                  type="button"
+                  class="layer-info-btn"
+                  (click)="showLayerDetails(layer)"
+                  [title]="'Details: ' + (i18n.isTamil() ? layer.nameTa : layer.nameEn)"
+                  aria-label="Layer Details">
+                  ℹ
+                </button>
+              </div>
+            </div>
+
+            <!-- Opacity Slider for Visible Layers -->
+            @if (layer.visible && layer.availability !== 'UNAVAILABLE') {
+              <div class="layer-opacity-row">
+                <span class="opacity-label">{{ 'map.opacity' | t }}:</span>
+                <input
+                  type="range"
+                  min="0.1"
+                  max="1.0"
+                  step="0.05"
+                  [value]="layer.opacity"
+                  (input)="onOpacityChange(layer.id, $event)"
+                  class="opacity-slider"
+                  [attr.aria-label]="layer.id + ' opacity'" />
+                <span class="opacity-val">{{ (layer.opacity * 100).toFixed(0) }}%</span>
+              </div>
+            }
+
+            <!-- Unavailable explanation notice -->
+            @if (layer.availability === 'UNAVAILABLE' && layer.unavailableReasonEn) {
+              <div class="unavailable-notice">
+                ⚠️ {{ i18n.isTamil() ? layer.unavailableReasonTa : layer.unavailableReasonEn }}
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Custom Map Navigation Controls (Top-Right) -->
+  <div class="map-nav-tools">
+    <button type="button" class="glass-panel map-tool-btn" (click)="zoomIn()" [title]="'map.zoom_in' | t" aria-label="Zoom In">
+      <span>+</span>
+    </button>
+    <button type="button" class="glass-panel map-tool-btn" (click)="zoomOut()" [title]="'map.zoom_out' | t" aria-label="Zoom Out">
+      <span>−</span>
+    </button>
+    <button type="button" class="glass-panel map-tool-btn" (click)="resetView()" [title]="'map.reset_view' | t" aria-label="Reset Map View">
+      <span>🎯</span>
+    </button>
+    <button type="button" class="glass-panel map-tool-btn fit-data-btn" (click)="fitBoundsToData()" [title]="'map.fit_data_bounds' | t" aria-label="Fit Bounds to Data">
+      <span>⛶</span>
+    </button>
+  </div>
+
+  <!-- Bottom-Left: Interactive Cursor Coordinates & Geodesic IMBL Safety HUD -->
+  <div class="bottom-left-hud">
+    @if (pointerCoords(); as coords) {
+      <div class="glass-panel coords-indicator" role="status" aria-live="polite">
+        <span class="coords-label">{{ 'map.coords' | t }}:</span>
+        <span class="coords-value">{{ coords.lat }}°N, {{ coords.lon }}°E</span>
+      </div>
+    }
+
+    @if (pointerSafety(); as safety) {
+      <div class="glass-panel imbl-safety-indicator" [attr.data-status]="safety.status" role="status">
+        <div class="safety-header">
+          <span class="safety-icon">
+            @if (safety.status === 'SAFE') { 🛡️ }
+            @else if (safety.status === 'WARNING') { ⚠️ }
+            @else { 🚨 }
+          </span>
+          <span class="safety-title">{{ 'map.imbl_clearance' | t }}:</span>
+          <span class="safety-distance">{{ safety.distanceKm }} km</span>
+          <span class="safety-status-badge" [attr.data-status]="safety.status">
+            {{ safety.status }}
+          </span>
+        </div>
+        <div class="safety-detail">
+          <span>{{ 'map.nearest_pt' | t }}: {{ safety.nearestPointName }}</span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Collapsible Map Legend (Bottom-Right) -->
+  <div class="glass-panel map-legend-card" [class.collapsed]="!isLegendExpanded()" aria-label="Map Legend">
+    <div class="legend-header" (click)="toggleLegend()" role="button" tabindex="0" (keydown.enter)="toggleLegend()">
+      <div class="legend-header-left">
+        <span class="legend-icon">📋</span>
+        <span>{{ 'map.legend' | t }}</span>
+      </div>
+      <button type="button" class="action-icon-btn" [title]="isLegendExpanded() ? 'Collapse' : 'Expand'">
+        {{ isLegendExpanded() ? '▲' : '▼' }}
+      </button>
+    </div>
+
+    @if (isLegendExpanded()) {
+      <div class="legend-items">
+        <div class="legend-row">
+          <span class="legend-swatch conditions-swatch"></span>
+          <span class="legend-text">{{ 'map.layer_conditions' | t }} (Waves & Swell)</span>
+        </div>
+        <div class="legend-row">
+          <span class="legend-swatch currents-swatch"></span>
+          <span class="legend-text">{{ 'map.layer_currents' | t }} (Flow Direction & Speed)</span>
+        </div>
+        <div class="legend-row">
+          <span class="legend-swatch pfz-swatch"></span>
+          <span class="legend-text">{{ 'map.layer_pfz' | t }} (Suitability 0-100)</span>
+        </div>
+        <div class="legend-row">
+          <span class="legend-swatch boundary-swatch"></span>
+          <span class="legend-text">India-Sri Lanka IMBL (1974/1976 Treaties)</span>
+        </div>
+        <div class="legend-row">
+          <span class="legend-swatch warning-swatch"></span>
+          <span class="legend-text">5 km Geofence Warning Buffer Corridor</span>
+        </div>
+        <div class="legend-row">
+          <span class="legend-swatch vessel-fishing-swatch"></span>
+          <span class="legend-text">Vessel (Fishing Pattern Activity)</span>
+        </div>
+        <div class="legend-row">
+          <span class="legend-swatch vessel-transit-swatch"></span>
+          <span class="legend-text">Vessel (Transit Navigation Channel)</span>
+        </div>
+        <div class="legend-row">
+          <span class="legend-swatch bathymetry-swatch"></span>
+          <span class="legend-text">Bathymetry Contours (10m, 20m, 50m, 100m)</span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Layer Details Modal / Drawer -->
+  @if (selectedLayerDetail(); as detail) {
+    <div class="layer-modal-backdrop" (click)="closeLayerDetails()">
+      <div class="glass-panel layer-details-modal" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <div class="modal-title-row">
+            <span class="modal-icon" [style.color]="detail.color">●</span>
+            <h3>{{ i18n.isTamil() ? detail.nameTa : detail.nameEn }}</h3>
+          </div>
+          <button type="button" class="close-btn" (click)="closeLayerDetails()" aria-label="Close">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="detail-row">
+            <span class="detail-label">Layer ID:</span>
+            <span class="detail-val mono">{{ detail.id }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ 'map.layer_provider' | t }}:</span>
+            <span class="detail-val">{{ detail.provider }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ 'map.layer_dataset' | t }}:</span>
+            <span class="detail-val mono">{{ detail.datasetId }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ 'map.layer_type' | t }}:</span>
+            <span class="detail-val">{{ detail.layerType }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ 'map.layer_availability' | t }}:</span>
+            <span class="detail-val badge" [attr.data-avail]="detail.availability">{{ detail.availability }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ 'map.update_frequency' | t }}:</span>
+            <span class="detail-val">{{ detail.updateFrequency }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ 'map.coordinate_crs' | t }}:</span>
+            <span class="detail-val">{{ detail.crs }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">{{ 'map.data_licensing' | t }}:</span>
+            <span class="detail-val">{{ detail.licensing }}</span>
+          </div>
+
+          @if (detail.unavailableReasonEn) {
+            <div class="modal-alert-box">
+              <strong>⚠️ {{ 'map.unavailable_reason' | t }}:</strong>
+              <p>{{ i18n.isTamil() ? detail.unavailableReasonTa : detail.unavailableReasonEn }}</p>
+            </div>
+          }
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="glass-btn" (click)="closeLayerDetails()">
+            {{ 'map.close' | t }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

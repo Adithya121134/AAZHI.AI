@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aazhi.gov.in/schemas/v1/HazardAlert.json",
+  "title": "HazardAlert",
+  "description": "Marine meteorology hazard, cyclone cone, or boundary violation warning.",
+  "type": "object",
+  "required": [
+    "alert_id",
+    "hazard_type",
+    "severity",
+    "geometry",
+    "valid_from",
+    "valid_until",
+    "source",
+    "verification_status",
+    "delivery_status"
+  ],
+  "properties": {
+    "alert_id": { "type": "string" },
+    "hazard_type": {
+      "type": "string",
+      "enum": ["HIGH_WAVE", "CYCLONE", "GALE_WIND", "SQUALL", "IMBL_PROXIMITY", "RESTRICTED_AREA_ENTRY"]
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["ADVISORY", "WATCH", "WARNING", "EMERGENCY"]
+    },
+    "geometry": {
+      "type": "object",
+      "required": ["type", "coordinates"],
+      "properties": {
+        "type": { "type": "string", "enum": ["Point", "Polygon", "MultiPolygon", "LineString"] },
+        "coordinates": { "type": "array" }
+      }
+    },
+    "valid_from": { "type": "string", "format": "date-time" },
+    "valid_until": { "type": "string", "format": "date-time" },
+    "source": { "type": "string" },
+    "verification_status": { "type": "string", "enum": ["UNVERIFIED", "VERIFIED", "RETRACTED"] },
+    "delivery_status": { "type": "string", "enum": ["PENDING", "BROADCASTED", "ACKNOWLEDGED"] }
+  },
+  "additionalProperties": false
+}

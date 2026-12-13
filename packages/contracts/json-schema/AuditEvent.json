@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aazhi.gov.in/schemas/AuditEvent.json",
+  "title": "AuditEvent",
+  "description": "Immutable audit record for security-sensitive and operational actions",
+  "type": "object",
+  "required": ["id", "eventType", "action", "outcome", "createdAt"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "eventType": {
+      "type": "string",
+      "enum": [
+        "AUTH_LOGIN_SUCCESS",
+        "AUTH_LOGIN_FAILED",
+        "AUTH_LOGOUT",
+        "USER_REGISTRATION",
+        "ROLE_CHANGE",
+        "SENSITIVE_DATA_ACCESS",
+        "ADMIN_ACTION",
+        "DATA_INGESTION",
+        "AGENT_EXECUTION",
+        "SMS_DISPATCH"
+      ]
+    },
+    "action": {
+      "type": "string"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": ["SUCCESS", "FAILURE", "DENIED", "ERROR"]
+    },
+    "actorId": {
+      "type": ["string", "null"]
+    },
+    "actorRole": {
+      "type": ["string", "null"]
+    },
+    "resourceType": {
+      "type": ["string", "null"]
+    },
+    "resourceId": {
+      "type": ["string", "null"]
+    },
+    "ipAddress": {
+      "type": ["string", "null"]
+    },
+    "userAgent": {
+      "type": ["string", "null"]
+    },
+    "requestId": {
+      "type": ["string", "null"]
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aazhi.gov.in/schemas/v1/AgentRun.json",
+  "title": "AgentRun",
+  "description": "Execution trace of collaborative multi-agent reasoning, tool invocation, and verification.",
+  "type": "object",
+  "required": [
+    "run_id",
+    "request_type",
+    "current_state",
+    "tools_invoked",
+    "evidence_references",
+    "start_time",
+    "validation_status",
+    "model_version"
+  ],
+  "properties": {
+    "run_id": { "type": "string" },
+    "request_type": { "type": "string" },
+    "current_state": { "type": "string", "enum": ["RUNNING", "COMPLETED", "VERIFIED", "FAILED", "REVERTED"] },
+    "tools_invoked": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "evidence_references": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "start_time": { "type": "string", "format": "date-time" },
+    "completion_time": { "type": "string", "format": "date-time" },
+    "validation_status": { "type": "string", "enum": ["PENDING", "PASSED", "FLAGGED_INSUFFICIENT_EVIDENCE", "REJECTED"] },
+    "error_info": { "type": "string" },
+    "model_version": { "type": "string" }
+  },
+  "additionalProperties": false
+}

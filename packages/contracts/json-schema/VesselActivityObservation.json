@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aazhi.gov.in/schemas/v1/VesselActivityObservation.json",
+  "title": "VesselActivityObservation",
+  "description": "Anonymized vessel telemetry observation preserving privacy and spatial behavior features.",
+  "type": "object",
+  "required": [
+    "vessel_id_anonymized",
+    "position_timestamp",
+    "position",
+    "data_source",
+    "quality_flag",
+    "access_classification"
+  ],
+  "properties": {
+    "vessel_id_anonymized": {
+      "type": "string",
+      "description": "One-way cryptographic hash of MMSI/license protecting vessel privacy"
+    },
+    "position_timestamp": { "type": "string", "format": "date-time" },
+    "position": {
+      "type": "object",
+      "required": ["latitude", "longitude"],
+      "properties": {
+        "latitude": { "type": "number", "minimum": -90.0, "maximum": 90.0 },
+        "longitude": { "type": "number", "minimum": -180.0, "maximum": 180.0 }
+      }
+    },
+    "speed_knots": { "type": "number", "minimum": 0.0, "maximum": 80.0 },
+    "course_degrees": { "type": "number", "minimum": 0.0, "maximum": 360.0 },
+    "data_source": { "type": "string", "enum": ["AIS", "VMS", "PARTICIPATING_GPS"] },
+    "quality_flag": { "type": "string", "enum": ["VALID", "DEGRADED", "INTERPOLATED"] },
+    "observation_gap_seconds": { "type": "number", "minimum": 0.0 },
+    "access_classification": { "type": "string", "enum": ["PUBLIC_AGGREGATED", "RESTRICTED_PORTAL", "ENFORCEMENT_ONLY"] }
+  },
+  "additionalProperties": false
+}

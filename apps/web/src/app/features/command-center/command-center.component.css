@@ -1,0 +1,33 @@
+.command-center-layout {
+  display: flex;
+  gap: 1rem;
+  height: calc(100vh - 160px);
+  min-height: 580px;
+  width: 100%;
+}
+
+.map-primary-section {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+
+.intelligence-secondary-section {
+  height: 100%;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1024px) {
+  .command-center-layout {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .map-primary-section {
+    height: 520px;
+  }
+
+  .intelligence-secondary-section {
+    width: 100%;
+  }
+}

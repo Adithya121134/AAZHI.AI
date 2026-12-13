@@ -1,0 +1,42 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "source": "UNCLOS / Treaties and Agreements: India-Sri Lanka Maritime Boundary Agreements 1974 & 1976",
+    "description": "International Maritime Boundary Line (IMBL) in Palk Bay, Gulf of Mannar and Bay of Bengal",
+    "jurisdiction": "Maritime Boundary between Republic of India and Democratic Socialist Republic of Sri Lanka",
+    "datum": "WGS84",
+    "licensing": "Public Authoritative Treaty Coordinates",
+    "last_updated": "2026-10-18T00:00:00Z"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "IMBL-PALK-BAY-GULF-OF-MANNAR",
+        "name": "India - Sri Lanka IMBL",
+        "boundary_type": "Territorial Sea & EEZ Boundary",
+        "restricted": true,
+        "warning_threshold_km": 5.0,
+        "danger_threshold_km": 2.0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [79.8667, 10.0833],
+          [79.9167, 10.0500],
+          [80.0500, 9.6833],
+          [79.8833, 9.4833],
+          [79.5333, 9.3667],
+          [79.4667, 9.2167],
+          [79.5167, 9.1000],
+          [79.3667, 9.0000],
+          [79.1333, 8.8667],
+          [78.9167, 8.6500],
+          [78.7500, 8.4333],
+          [78.6167, 8.0000],
+          [78.4333, 7.5833]
+        ]
+      }
+    }
+  ]
+}

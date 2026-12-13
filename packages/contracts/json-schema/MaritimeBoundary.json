@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aazhi.gov.in/schemas/v1/MaritimeBoundary.json",
+  "title": "MaritimeBoundary",
+  "description": "Authoritative maritime border, EEZ delimiter, or Marine Protected Area boundary line.",
+  "type": "object",
+  "required": [
+    "boundary_id",
+    "name",
+    "authoritative_source",
+    "version",
+    "geometry",
+    "effective_date",
+    "classification",
+    "provenance"
+  ],
+  "properties": {
+    "boundary_id": { "type": "string" },
+    "name": { "type": "string" },
+    "authoritative_source": { "type": "string" },
+    "version": { "type": "string" },
+    "geometry": {
+      "type": "object",
+      "required": ["type", "coordinates"],
+      "properties": {
+        "type": { "type": "string", "enum": ["LineString", "MultiLineString", "Polygon"] },
+        "coordinates": { "type": "array" }
+      }
+    },
+    "effective_date": { "type": "string", "format": "date" },
+    "classification": {
+      "type": "string",
+      "enum": ["INTERNATIONAL_MARITIME_BOUNDARY", "EEZ_LIMIT", "TERRITORIAL_WATERS", "MARINE_PROTECTED_AREA", "MILITARY_RESTRICTED"]
+    },
+    "provenance": { "type": "string" }
+  },
+  "additionalProperties": false
+}

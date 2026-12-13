@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: aazhi-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: aazhi_marine
+      POSTGRES_USER: aazhi_admin
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-aazhi_secure_dev_2026}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - aazhi_pgdata:/var/lib/postgresql/data
+      - ../database/migrations/001_initial_schema.sql:/docker-entrypoint-initdb.d/001_initial_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aazhi_admin -d aazhi_marine"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  redis:
+    image: redis:7-alpine
+    container_name: aazhi-redis
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - aazhi_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  aazhi_pgdata:
+    driver: local
+  aazhi_redisdata:
+    driver: local

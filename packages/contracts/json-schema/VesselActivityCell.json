@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aazhi.gov.in/schemas/v1/VesselActivityCell.json",
+  "title": "VesselActivityCell",
+  "description": "Spatiotemporally aggregated vessel behavior cell with dwell-time and fishing-like movement patterns.",
+  "type": "object",
+  "required": [
+    "cell_id",
+    "geometry",
+    "time_window_start",
+    "time_window_end",
+    "distinct_vessel_count",
+    "observation_coverage_pct",
+    "mean_dwell_time_minutes",
+    "fishing_like_activity_score",
+    "classification_uncertainty",
+    "caveat"
+  ],
+  "properties": {
+    "cell_id": { "type": "string" },
+    "geometry": {
+      "type": "object",
+      "required": ["type", "coordinates"],
+      "properties": {
+        "type": { "type": "string", "enum": ["Polygon"] },
+        "coordinates": { "type": "array" }
+      }
+    },
+    "time_window_start": { "type": "string", "format": "date-time" },
+    "time_window_end": { "type": "string", "format": "date-time" },
+    "distinct_vessel_count": { "type": "integer", "minimum": 0 },
+    "observation_coverage_pct": { "type": "number", "minimum": 0.0, "maximum": 100.0 },
+    "mean_dwell_time_minutes": { "type": "number", "minimum": 0.0 },
+    "fishing_like_activity_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "classification_uncertainty": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "caveat": { "type": "string", "default": "Prolonged dwell time alone does not prove fish abundance." }
+  },
+  "additionalProperties": false
+}

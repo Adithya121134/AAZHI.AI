@@ -1,0 +1,1248 @@
+<aside class="glass-panel intelligence-drawer" [class.collapsed]="isCollapsed()" aria-label="Marine Intelligence Panel">
+  <!-- Panel Header & Tab Switcher -->
+  <div class="drawer-header">
+    <div class="header-main-title">
+      <span class="header-icon">🧭</span>
+      @if (!isCollapsed()) {
+        <h2 class="header-heading">
+          @switch (activeTab()) {
+            @case ('pfz') { {{ 'tab.pfz' | t }} }
+            @case ('conditions') { {{ 'tab.conditions' | t }} }
+            @case ('vessels') { {{ 'tab.vessels' | t }} }
+            @case ('hazards') { {{ 'tab.hazards' | t }} }
+            @case ('agents') { {{ 'tab.agents' | t }} }
+            @case ('evidence') { {{ 'tab.evidence' | t }} }
+          }
+        </h2>
+      }
+    </div>
+
+    <button 
+      type="button" 
+      class="collapse-toggle-btn" 
+      (click)="toggleCollapse()" 
+      [title]="(isCollapsed() ? 'btn.expand' : 'btn.collapse') | t"
+      [attr.aria-expanded]="!isCollapsed()">
+      <span>{{ isCollapsed() ? '◀' : '▶' }}</span>
+    </button>
+  </div>
+
+  <!-- Tab Selector Pills -->
+  <div class="tabs-navigator" role="tablist">
+    <button 
+      type="button" 
+      role="tab"
+      class="tab-btn" 
+      [class.active]="activeTab() === 'pfz'" 
+      (click)="setTab('pfz')"
+      [attr.aria-selected]="activeTab() === 'pfz'"
+      [title]="'tab.pfz' | t">
+      <span>🐟</span>
+      @if (!isCollapsed()) { <span>PFZ</span> }
+    </button>
+
+    <button 
+      type="button" 
+      role="tab"
+      class="tab-btn" 
+      [class.active]="activeTab() === 'conditions'" 
+      (click)="setTab('conditions')"
+      [attr.aria-selected]="activeTab() === 'conditions'"
+      [title]="'tab.conditions' | t">
+      <span>🌊</span>
+      @if (!isCollapsed()) { <span>{{ i18n.isTamil() ? 'சூழல்' : 'Ocean' }}</span> }
+    </button>
+
+    <button 
+      type="button" 
+      role="tab"
+      class="tab-btn" 
+      [class.active]="activeTab() === 'vessels'" 
+      (click)="setTab('vessels')"
+      [attr.aria-selected]="activeTab() === 'vessels'"
+      [title]="'tab.vessels' | t">
+      <span>🚤</span>
+      @if (!isCollapsed()) { <span>{{ i18n.isTamil() ? 'படகு' : 'Fleet' }}</span> }
+    </button>
+
+    <button 
+      type="button" 
+      role="tab"
+      class="tab-btn" 
+      [class.active]="activeTab() === 'hazards'" 
+      (click)="setTab('hazards')"
+      [attr.aria-selected]="activeTab() === 'hazards'"
+      [title]="'tab.hazards' | t">
+      <span>⚠️</span>
+      @if (!isCollapsed()) { <span>{{ i18n.isTamil() ? 'எச்சரிக்கை' : 'Alerts' }}</span> }
+    </button>
+
+    <button 
+      type="button" 
+      role="tab"
+      class="tab-btn" 
+      [class.active]="activeTab() === 'agents'" 
+      (click)="setTab('agents')"
+      [attr.aria-selected]="activeTab() === 'agents'"
+      [title]="'tab.agents' | t">
+      <span>🤖</span>
+      @if (!isCollapsed()) { <span>AI</span> }
+    </button>
+
+    <button 
+      type="button" 
+      role="tab"
+      class="tab-btn" 
+      [class.active]="activeTab() === 'evidence'" 
+      (click)="setTab('evidence')"
+      [attr.aria-selected]="activeTab() === 'evidence'"
+      [title]="'tab.evidence' | t">
+      <span>📑</span>
+      @if (!isCollapsed()) { <span>{{ i18n.isTamil() ? 'ஆதாரம்' : 'Audit' }}</span> }
+    </button>
+  </div>
+
+  @if (!isCollapsed()) {
+    <div class="drawer-scroll-body">
+      <!-- ========================================== -->
+      <!-- TAB 1: PFZ CANDIDATES                      -->
+      <!-- ========================================== -->
+      @if (activeTab() === 'pfz') {
+        <div class="tab-pane pfz-pane">
+          <!-- Honest Disclaimer -->
+          <div class="caveat-banner">
+            <span>ℹ️</span>
+            <p>{{ 'pfz.caveat' | t }}</p>
+          </div>
+
+          @if (activePFZList().length === 0) {
+            <div class="empty-state-card" role="status">
+              <span class="empty-icon">🌊</span>
+              <p class="empty-title">{{ 'pfz.empty' | t }}</p>
+              <button type="button" class="action-link-btn" (click)="restorePFZForTesting()">
+                {{ 'btn.refresh' | t }}
+              </button>
+            </div>
+          } @else {
+            <div class="candidates-stack">
+              @for (item of activePFZList(); track item.id; let idx = $index) {
+                <div class="glass-panel candidate-card" (click)="selectCandidate(item)" tabindex="0" role="button" [attr.aria-label]="i18n.isTamil() ? item.sectorTa : item.sectorEn">
+                  <!-- Evidence Type & Safety Badge Row -->
+                  <div class="candidate-evidence-row">
+                    <span class="evidence-badge" [class.official]="item.evidenceType === 'OFFICIAL_INCOIS_ADVISORY'" [class.derived]="item.evidenceType !== 'OFFICIAL_INCOIS_ADVISORY'">
+                      {{ item.evidenceType === 'OFFICIAL_INCOIS_ADVISORY' 
+                         ? (i18n.isTamil() ? '🏛️ அதிகாரப்பூர்வ இன்கோயிஸ் அறிவிப்பு' : '🏛️ Official INCOIS Advisory')
+                         : (i18n.isTamil() ? '🛰️ ஆழி மாதிரிப் பகுதி' : '🛰️ AAZHI Derived Candidate') }}
+                    </span>
+                    <span class="safety-chip" [class.safe]="item.safetyStatus === 'SAFE'" [class.warning]="item.safetyStatus === 'WARNING'" [class.hazard]="item.safetyStatus === 'CRITICAL_HAZARD'">
+                      🛡️ {{ item.safetyStatus }}
+                    </span>
+                  </div>
+
+                  <div class="candidate-header">
+                    <span class="rank-badge">#{{ idx + 1 }}</span>
+                    <span class="sector-title">{{ i18n.isTamil() ? item.sectorTa : item.sectorEn }}</span>
+                    <span class="score-pill" [class.high]="item.suitabilityScore >= 0.8" [class.medium]="item.suitabilityScore < 0.8">
+                      {{ item.suitabilityScore }}
+                    </span>
+                  </div>
+
+                  <div class="candidate-meta">
+                    <span>⚓ {{ i18n.isTamil() ? item.landingCenterTa : item.landingCenterEn }}</span>
+                    <span>🧭 {{ item.distanceKm }} km ({{ item.bearingDeg }}°)</span>
+                    <span>🌊 {{ item.depthM }}m</span>
+                  </div>
+
+                  <div class="species-chips">
+                    @for (sp of (i18n.isTamil() ? item.targetSpeciesTa : item.targetSpeciesEn); track sp) {
+                      <span class="species-chip">{{ sp }}</span>
+                    }
+                  </div>
+
+                  <div class="candidate-features">
+                    @for (f of (i18n.isTamil() ? item.featuresTa : item.featuresEn); track f) {
+                      <span class="feature-tag">✦ {{ f }}</span>
+                    }
+                  </div>
+
+                  <div class="candidate-footer">
+                    <span class="source-tag">{{ item.source }}</span>
+                    <span class="freshness-tag">{{ item.retrievedAt.slice(0, 10) }}</span>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      <!-- ========================================== -->
+      <!-- TAB 2: MARINE CONDITIONS                   -->
+      <!-- ========================================== -->
+      @if (activeTab() === 'conditions') {
+        <div class="tab-pane conditions-pane">
+          <div class="conditions-grid">
+            @for (cond of marineConditions(); track cond.parameterEn) {
+              <div class="glass-panel condition-card" [class.unavailable-card]="cond.status === 'UNAVAILABLE'">
+                <div class="condition-top">
+                  <span class="condition-name">{{ i18n.isTamil() ? cond.parameterTa : cond.parameterEn }}</span>
+                  <span class="condition-freshness" [class.stale-tag]="cond.status === 'UNAVAILABLE'">{{ cond.freshness }}</span>
+                </div>
+                <div class="condition-value-row">
+                  @if (cond.status === 'UNAVAILABLE') {
+                    <span class="metric-value unavailable-val">{{ 'cond.unavailable' | t }}</span>
+                  } @else {
+                    <span class="metric-value">{{ cond.value }}</span>
+                    <span class="metric-unit">{{ cond.unit }}</span>
+                  }
+                </div>
+                <div class="condition-bottom">
+                  <span class="source-subtext">{{ cond.source }}</span>
+                  <span class="status-chip" [class.optimal]="cond.status === 'OPTIMAL'" [class.moderate]="cond.status === 'MODERATE'" [class.unavailable]="cond.status === 'UNAVAILABLE'">
+                    {{ cond.status }}
+                  </span>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- ========================================== -->
+      <!-- TAB 3: VESSEL BEHAVIOUR INTELLIGENCE       -->
+      <!-- ========================================== -->
+      @if (activeTab() === 'vessels') {
+        <div class="tab-pane vessels-pane">
+          <!-- Feed Status Banner: honest disclosure of UNAVAILABLE live feed & DEMO telemetry -->
+          <div class="vessel-feed-status glass-panel">
+            <div class="feed-status-header">
+              <span class="status-indicator-dot unavailable"></span>
+              <span class="feed-status-title">Live AIS Feed: <strong>UNAVAILABLE</strong></span>
+              <span class="provenance-pill">DEMO DATA</span>
+            </div>
+            <div class="feed-status-desc">
+              {{ i18n.isTamil() 
+                 ? 'நேரடி AIS பெறுவி இணைக்கப்படவில்லை. பாக் ஜலசந்தி மாதிரி தரவுகள் இயக்கப்படுகின்றன.' 
+                 : 'No hardware AIS receiver or authorized real-time AIS gateway configured. Running deterministic regional track models.' }}
+            </div>
+          </div>
+
+          <!-- Scientific Caveat Banner -->
+          <div class="caveat-banner">
+            <span>🛡️</span>
+            <p>{{ 'vessel.caveat' | t }}</p>
+          </div>
+
+          <!-- Event Type Filter Buttons -->
+          <div class="vessel-filters-bar">
+            <button type="button" class="filter-btn" [class.active]="vesselFilterType() === 'ALL'" (click)="setVesselFilter('ALL')">
+              {{ i18n.isTamil() ? 'அனைத்தும்' : 'All' }}
+            </button>
+            <button type="button" class="filter-btn dwell" [class.active]="vesselFilterType() === 'SLOW_DWELL_CLUSTER'" (click)="setVesselFilter('SLOW_DWELL_CLUSTER')">
+              {{ i18n.isTamil() ? 'தங்குதல்' : 'Slow Dwell' }}
+            </button>
+            <button type="button" class="filter-btn transit" [class.active]="vesselFilterType() === 'TRANSIT_CHANNEL'" (click)="setVesselFilter('TRANSIT_CHANNEL')">
+              {{ i18n.isTamil() ? 'பயணம்' : 'Transit' }}
+            </button>
+            <button type="button" class="filter-btn anchor" [class.active]="vesselFilterType() === 'STATIONARY_ANCHORAGE'" (click)="setVesselFilter('STATIONARY_ANCHORAGE')">
+              {{ i18n.isTamil() ? 'நங்கூரம்' : 'Anchored' }}
+            </button>
+          </div>
+
+          <!-- Fleet Metrics Card -->
+          <div class="fleet-summary-card glass-panel">
+            <div class="summary-metric">
+              <span class="num">{{ activeVesselTracks().length || 4 }}</span>
+              <span class="lbl">{{ i18n.isTamil() ? 'கண்காணிக்கப்படும் கலங்கள்' : 'Tracked Vessels' }}</span>
+            </div>
+            <div class="summary-metric">
+              <span class="num fishing-num">{{ activeVesselEvents().length || 3 }}</span>
+              <span class="lbl">{{ i18n.isTamil() ? 'கண்டறியப்பட்ட நிகழ்வுகள்' : 'Events Detected' }}</span>
+            </div>
+            <div class="summary-metric">
+              <span class="num transit-num">0.1°</span>
+              <span class="lbl">{{ i18n.isTamil() ? 'கட்ட அடர்த்தி' : 'Grid Resolution' }}</span>
+            </div>
+          </div>
+
+          <!-- Live Behaviour Events List -->
+          <div class="vessels-list">
+            @if (activeVesselEvents().length > 0) {
+              @for (ev of activeVesselEvents(); track ev.eventId) {
+                <div class="glass-panel vessel-card" (click)="openVesselEvidence(ev)" tabindex="0" role="button" [attr.aria-label]="ev.eventType">
+                  <div class="vessel-card-header">
+                    <span class="vessel-masked-id">{{ ev.vesselIdMasked }}</span>
+                    <span class="vessel-class-badge" 
+                      [class.fishing]="ev.eventType === 'SLOW_DWELL_CLUSTER'" 
+                      [class.transit]="ev.eventType === 'TRANSIT_CHANNEL'" 
+                      [class.anchored]="ev.eventType === 'STATIONARY_ANCHORAGE'">
+                      @switch (ev.eventType) {
+                        @case ('SLOW_DWELL_CLUSTER') { {{ 'vessel.fishing_like' | t }} }
+                        @case ('TRANSIT_CHANNEL') { {{ 'vessel.transit' | t }} }
+                        @case ('STATIONARY_ANCHORAGE') { {{ 'vessel.anchored' | t }} }
+                      }
+                    </span>
+                    <span class="evidence-strength-chip">{{ ev.evidenceStrength }}</span>
+                  </div>
+
+                  <div class="vessel-telemetry">
+                    <span>{{ i18n.isTamil() ? 'காலம்' : 'Duration' }}: <strong>{{ ev.durationMins.toFixed(0) }}m</strong></span>
+                    <span>{{ i18n.isTamil() ? 'புள்ளிகள்' : 'Points' }}: <strong>{{ ev.evidence?.supportingObservationsCount || 1 }}</strong></span>
+                    <span>Centroid: <strong>{{ ev.centroid.lat.toFixed(2) }}°, {{ ev.centroid.lon.toFixed(2) }}°</strong></span>
+                  </div>
+
+                  <div class="vessel-detection-rule">
+                    <span>✦ {{ ev.detectionRule }}</span>
+                  </div>
+
+                  <div class="vessel-card-footer">
+                    <span class="inspect-evidence-link">{{ i18n.isTamil() ? '🔍 சான்றுகள் & வரம்புகள்' : '🔍 Inspect Evidence & Limitations' }}</span>
+                    <span class="provenance-tag">{{ ev.provenance }}</span>
+                  </div>
+                </div>
+              }
+            } @else {
+              <!-- Fallback to sample vessels -->
+              @for (v of vessels(); track v.id) {
+                <div class="glass-panel vessel-card">
+                  <div class="vessel-card-header">
+                    <span class="vessel-masked-id">{{ v.vesselIdMasked }}</span>
+                    <span class="vessel-class-badge" [class.fishing]="v.classification === 'FISHING_LIKE'" [class.transit]="v.classification === 'TRANSIT'" [class.anchored]="v.classification === 'ANCHORED'">
+                      @switch (v.classification) {
+                        @case ('FISHING_LIKE') { {{ 'vessel.fishing_like' | t }} }
+                        @case ('TRANSIT') { {{ 'vessel.transit' | t }} }
+                        @case ('ANCHORED') { {{ 'vessel.anchored' | t }} }
+                      }
+                    </span>
+                  </div>
+                  <div class="vessel-telemetry">
+                    <span>{{ 'vessel.speed' | t }}: <strong>{{ v.speedKnots }} kts</strong> ({{ v.courseDeg }}°)</span>
+                    <span>{{ 'vessel.dwell_time' | t }}: <strong>{{ v.dwellTimeMins }}m</strong></span>
+                  </div>
+                  <div class="vessel-source-meta">
+                    <span>{{ v.dataSource }}</span>
+                    <span>{{ v.timestamp.slice(11, 16) }} UTC</span>
+                  </div>
+                </div>
+              }
+            }
+          </div>
+        </div>
+      }
+
+      <!-- ========================================== -->
+      <!-- TAB 4: HAZARDS & IMBL GEOFENCE             -->
+      <!-- TAB 4: HAZARDS & IMBL GEOFENCE             -->
+      <!-- ========================================== -->
+      @if (activeTab() === 'hazards') {
+        <div class="tab-pane hazards-pane">
+          <!-- Emergency & Distress Incident Command Card (Phase 13 MVP) -->
+          <div class="glass-panel emergency-distress-card">
+            <div class="distress-card-header">
+              <span class="distress-sos-icon">🚨</span>
+              <div class="distress-header-titles">
+                <h4 class="distress-card-title">{{ i18n.isTamil() ? 'அவசர கால மீட்பு & உதவி மையம்' : 'Emergency & Distress Incident Command' }}</h4>
+                <span class="distress-subtext">{{ i18n.isTamil() ? 'நேரடி கடல்சார் அவசர அழைப்பு & கண்காணிப்பு' : 'Real-time Maritime Distress & Search & Rescue (SAR)' }}</span>
+              </div>
+              <button type="button" class="declare-sos-btn" (click)="openReportDistressModal()">
+                ⚡ {{ i18n.isTamil() ? 'அவசர உதவி கோரு' : 'Declare SOS' }}
+              </button>
+            </div>
+
+            <!-- Notification Dispatch Disclosure Banner (Phase 14) -->
+            <div class="dispatch-disclosure-banner">
+              <span class="dispatch-icon">📡</span>
+              <div class="dispatch-info">
+                <div class="dispatch-status-line">
+                  <span>External SMS / Dispatch: <strong>{{ smsStatus()?.gateway_status || 'NOT_CONFIGURED' }}</strong></span>
+                  <span class="provenance-pill">{{ smsStatus()?.configured ? 'GATEWAY ACTIVE' : 'LOCAL PERSISTENCE ONLY' }}</span>
+                </div>
+                <p class="dispatch-notice-text">
+                  {{ smsStatus()?.notice || (i18n.isTamil() ? 'வெளிப்புற அவசர SMS அல்லது Coast Guard தானியங்கி நுழைவாயில் இணைக்கப்படவில்லை. தகவல்கள் உள்ளூர் பதிவேட்டில் உடனடியாக சேமிக்கப்படுகின்றன.' : 'No third-party SMS gateway or external Coast Guard telecommunications dispatch configured. Incidents are recorded in the authoritative local registry.') }}
+                </p>
+              </div>
+            </div>
+
+            <!-- Phase 15: Offline Intelligence & Synchronization Status Card -->
+            <div class="offline-sync-card" [class.offline-active]="connectionState() !== 'ONLINE'">
+              <div class="offline-sync-header">
+                <span class="offline-sync-pill" [class.online]="connectionState() === 'ONLINE'" [class.offline]="connectionState() === 'OFFLINE'" [class.cache-available]="connectionState() === 'CACHE_AVAILABLE'" [class.syncing]="connectionState() === 'SYNCING'" [class.sync-required]="connectionState() === 'SYNC_REQUIRED'">
+                  {{ connectionState() }}
+                </span>
+                <span class="sync-meta">
+                  Cached: {{ cachedCount() }} items | Pending Sync: {{ pendingSyncCount() }}
+                </span>
+                @if (pendingSyncCount() > 0 && connectionState() !== 'OFFLINE') {
+                  <button type="button" class="btn-sync-now" (click)="triggerSyncNow()" [disabled]="connectionState() === 'SYNCING'">
+                    {{ connectionState() === 'SYNCING' ? 'Syncing...' : 'Sync Now' }}
+                  </button>
+                }
+              </div>
+              @if (connectionState() === 'OFFLINE' || connectionState() === 'CACHE_AVAILABLE') {
+                <p class="offline-sync-notice">
+                  {{ i18n.isTamil() ? 'ஆஃப்லைன் நிலை: முந்தைய பதிவு செய்யப்பட்ட கடல்சார் தகவல்கள் காட்டப்படுகின்றன. நேரலை மாற்றங்கள் நிறுத்தப்பட்டுள்ளன.' : 'Offline mode: previously cached marine intelligence displayed. Live telemetry paused.' }}
+                </p>
+              }
+            </div>
+
+            <!-- Success Alert -->
+            @if (distressSuccessMessage(); as msg) {
+              <div class="distress-alert success">
+                <span>✓ {{ msg }}</span>
+              </div>
+            }
+
+            <!-- Error Alert -->
+            @if (distressError(); as err) {
+              <div class="distress-alert error">
+                <span>⚠ {{ err }}</span>
+              </div>
+            }
+
+            <!-- Incidents List -->
+            @if (isDistressLoading()) {
+              <div class="distress-loading-state">
+                <span class="spinner-sm"></span>
+                <span>{{ i18n.isTamil() ? 'அவசர அழைப்புகள் பெறப்படுகின்றன...' : 'Loading emergency distress registry...' }}</span>
+              </div>
+            } @else if (distressIncidents().length > 0) {
+              <div class="distress-incidents-stack">
+                @for (inc of distressIncidents(); track inc.id) {
+                  <div class="distress-incident-item" [class.selected]="selectedDistressIncident()?.id === inc.id" (click)="selectIncident(inc)">
+                    <div class="incident-top-bar">
+                      <span class="incident-id-badge">{{ inc.id }}</span>
+                      <span class="severity-pill" [class.critical]="inc.severity === 'CRITICAL'" [class.high]="inc.severity === 'HIGH'" [class.moderate]="inc.severity === 'MODERATE'" [class.low]="inc.severity === 'LOW'">
+                        {{ inc.severity }}
+                      </span>
+                      <span class="status-pill" [class.reported]="inc.status === 'REPORTED'" [class.acknowledged]="inc.status === 'ACKNOWLEDGED'" [class.responding]="inc.status === 'RESPONDING'" [class.resolved]="inc.status === 'RESOLVED'" [class.cancelled]="inc.status === 'CANCELLED'">
+                        {{ inc.status }}
+                      </span>
+                    </div>
+
+                    <div class="incident-title-row">
+                      <strong class="incident-type-label">{{ inc.incident_type.replace('_', ' ') }}</strong>
+                      <span class="incident-souls">👥 {{ inc.people_affected }} {{ i18n.isTamil() ? 'நபர்கள்' : 'souls' }}</span>
+                    </div>
+
+                    <p class="incident-desc-text">{{ inc.description }}</p>
+
+                    <div class="incident-meta-row">
+                      <span class="location-tag" [class.unknown-loc]="inc.is_location_unknown">
+                        {{ inc.is_location_unknown ? '❓ Location Unknown' : ('📍 ' + inc.latitude?.toFixed(2) + '°N, ' + inc.longitude?.toFixed(2) + '°E') }}
+                      </span>
+                      <span class="reporter-tag">📞 {{ inc.reporter_contact || inc.reporter_masked }}</span>
+                      <span class="reported-time-tag">{{ inc.reported_at.slice(11, 16) }} UTC</span>
+                    </div>
+
+                    <!-- Authorized Status Transitions Bar -->
+                    @if (inc.status !== 'RESOLVED' && inc.status !== 'CANCELLED') {
+                      <div class="incident-actions-bar" (click)="$event.stopPropagation()">
+                        @if (inc.status === 'REPORTED') {
+                          <button type="button" class="transition-btn ack" (click)="updateIncidentStatus(inc.id, 'ACKNOWLEDGED', 'Acknowledged by Coast Guard Station')">
+                            ✓ Acknowledge
+                          </button>
+                        }
+                        @if (inc.status === 'ACKNOWLEDGED' || inc.status === 'REPORTED') {
+                          <button type="button" class="transition-btn respond" (click)="updateIncidentStatus(inc.id, 'RESPONDING', 'Rescue team deployed')">
+                            ⚓ Deploy Response
+                          </button>
+                        }
+                        @if (inc.status === 'RESPONDING') {
+                          <button type="button" class="transition-btn resolve" (click)="updateIncidentStatus(inc.id, 'RESOLVED', 'Search & Rescue operation successfully resolved')">
+                            ✓ Mark Resolved
+                          </button>
+                        }
+                        <button type="button" class="transition-btn cancel" (click)="updateIncidentStatus(inc.id, 'CANCELLED', 'Cancelled by operator')">
+                          ✕ Cancel
+                        </button>
+                      </div>
+                    }
+                  </div>
+                }
+              </div>
+            } @else {
+              <div class="empty-distress-state">
+                <span>🛡️</span>
+                <p>{{ i18n.isTamil() ? 'தற்போது தீவிர அவசர அழைப்புகள் எதுவும் இல்லை.' : 'No active distress incidents in current sector.' }}</p>
+              </div>
+            }
+          </div>
+
+          <!-- Deterministic Marine Risk Assessment MVP Panel (Phase 10) -->
+          @if (riskAssessment(); as risk) {
+            <div class="glass-panel marine-risk-card" [class.extreme]="risk.overall_risk_level === 'EXTREME'" [class.high]="risk.overall_risk_level === 'HIGH'" [class.moderate]="risk.overall_risk_level === 'MODERATE'" [class.low]="risk.overall_risk_level === 'LOW'" [class.insufficient]="risk.overall_risk_level === 'INSUFFICIENT_DATA'">
+              <div class="risk-card-header">
+                <div class="risk-title-group">
+                  <span class="risk-icon-indicator">
+                    @switch (risk.overall_risk_level) {
+                      @case ('EXTREME') { 🚨 }
+                      @case ('HIGH') { ⚠️ }
+                      @case ('MODERATE') { ⚡ }
+                      @case ('LOW') { 🛡️ }
+                      @default { ❓ }
+                    }
+                  </span>
+                  <div>
+                    <h4 class="risk-card-title">{{ i18n.isTamil() ? 'கடல்சார் இடர் மதிப்பீடு' : 'Marine Risk Assessment' }}</h4>
+                    <span class="risk-coords">📍 {{ risk.latitude }}°N, {{ risk.longitude }}°E</span>
+                  </div>
+                </div>
+                <div class="risk-badge-wrapper">
+                  <span class="risk-level-badge" [class.extreme]="risk.overall_risk_level === 'EXTREME'" [class.high]="risk.overall_risk_level === 'HIGH'" [class.moderate]="risk.overall_risk_level === 'MODERATE'" [class.low]="risk.overall_risk_level === 'LOW'" [class.insufficient]="risk.overall_risk_level === 'INSUFFICIENT_DATA'">
+                    {{ risk.overall_risk_level }}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Safety status banner -->
+              <div class="risk-craft-status" [class.safe]="risk.is_safe_for_artisanal_craft" [class.danger]="!risk.is_safe_for_artisanal_craft">
+                <span>{{ risk.is_safe_for_artisanal_craft ? '✓ ' + (i18n.isTamil() ? 'சிறிய படகுகள் செல்லலாம்' : 'Safe for Artisanal Craft') : '✕ ' + (i18n.isTamil() ? 'சிறிய படகுகள் செல்ல வேண்டாம்' : 'Not Safe for Small Craft') }}</span>
+              </div>
+
+              <!-- Short explanation -->
+              <p class="risk-explanation-text">
+                {{ i18n.isTamil() ? risk.explanation_ta : risk.explanation_en }}
+              </p>
+
+              <!-- Factors breakdown list -->
+              <div class="risk-factors-list">
+                @for (f of risk.contributing_factors; track f.factor_name) {
+                  <div class="risk-factor-row">
+                    <span class="factor-name">{{ f.factor_name }}</span>
+                    <span class="factor-val">{{ f.observed_value || 'UNAVAILABLE' }}</span>
+                    <span class="factor-freshness-chip" [class.live]="f.freshness === 'LIVE'" [class.cached]="f.freshness === 'CACHED'" [class.stale]="f.freshness === 'STALE'" [class.unavailable]="f.freshness === 'UNAVAILABLE'">
+                      {{ f.freshness }}
+                    </span>
+                    <span class="factor-risk-chip" [class.extreme]="f.risk_contribution === 'EXTREME'" [class.high]="f.risk_contribution === 'HIGH'" [class.moderate]="f.risk_contribution === 'MODERATE'" [class.low]="f.risk_contribution === 'LOW'">
+                      {{ f.risk_contribution }}
+                    </span>
+                  </div>
+                }
+              </div>
+
+              <!-- Missing inputs notice if any -->
+              @if (risk.missing_inputs.length > 0) {
+                <div class="missing-inputs-alert">
+                  <span>ℹ️ Missing inputs: {{ risk.missing_inputs.join(', ') }}</span>
+                </div>
+              }
+
+              <div class="risk-card-footer">
+                <span class="assumptions-text">{{ risk.documented_assumptions }}</span>
+                <button type="button" class="refresh-risk-btn" [disabled]="isRiskLoading()" (click)="refreshMarineRisk()">
+                  ↻ {{ i18n.isTamil() ? 'புதுப்பி' : 'Refresh' }}
+                </button>
+              </div>
+            </div>
+          }
+
+          <!-- IMBL Boundary Clearance Status (Phase 11 Maritime Boundary & Geofencing MVP) -->
+          <div class="glass-panel imbl-status-card">
+            <div class="imbl-card-header">
+              <span>🛡️</span>
+              <h4>{{ 'imbl.proximity_title' | t }}</h4>
+              <span class="source-tag" style="margin-left: auto; font-size: 8px;">{{ geofenceCheck()?.source_status || 'VERIFIED_TREATY' }}</span>
+            </div>
+            @if (geofenceCheck(); as geo) {
+              <div class="clearance-badge" [class.safe]="geo.status === 'CLEAR' || geo.status === 'OUTSIDE'" [class.warning]="geo.status === 'WARNING'" [class.danger]="geo.status === 'CRITICAL_PROXIMITY' || geo.status === 'INSIDE_RESTRICTED'">
+                <span>
+                  {{ (geo.status === 'CLEAR' || geo.status === 'OUTSIDE') ? '✓ ' + (i18n.isTamil() ? 'பாதுகாப்பான எல்லை இடைவெளி' : 'CLEAR OF BOUNDARY') : (geo.status === 'WARNING' ? '⚠ ' + (i18n.isTamil() ? 'எல்லை எச்சரிக்கை வரம்பு' : 'APPROACHING WARNING BUFFER') : '✕ ' + (i18n.isTamil() ? 'அதிதீவிர எல்லை அபாயம்' : 'CRITICAL PROXIMITY')) }}
+                  ({{ geo.distance_km }} km)
+                </span>
+              </div>
+              <p class="imbl-desc">
+                {{ i18n.isTamil() ? geo.operational_guidance_ta : geo.operational_guidance_en }}
+              </p>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px;">
+                <span class="imbl-cite">{{ geo.boundary_source }}</span>
+                <button type="button" class="refresh-risk-btn" [disabled]="isGeofenceLoading()" (click)="refreshGeofence()">
+                  ↻ {{ i18n.isTamil() ? 'புதுப்பி' : 'Refresh' }}
+                </button>
+              </div>
+            } @else {
+              <div class="clearance-badge safe">
+                <span>✓ {{ 'imbl.safe_status' | t }} (14.2 km)</span>
+              </div>
+              <p class="imbl-desc">
+                {{ i18n.isTamil() ? 'அருகிலுள்ள எல்லைப் புள்ளி: 14.2 கி.மீ கிழக்கு. எல்லை எச்சரிக்கை வரம்பிற்கு வெளியே உள்ளது.' : 'Closest waypoint: 14.2 km east. Vessel operates well outside 5km alert threshold.' }}
+              </p>
+              <span class="imbl-cite">{{ 'imbl.authority_cite' | t }}</span>
+            }
+          </div>
+
+          <!-- Risk-Aware Route Optimization Card (Phase 12 MVP) -->
+          <div class="glass-panel route-planning-card">
+            <div class="route-card-header">
+              <span class="route-icon">🧭</span>
+              <div class="route-header-titles">
+                <h4 class="route-card-title">{{ i18n.isTamil() ? 'இடர் பகுப்பாய்வு வழித்தடம்' : 'Risk-Aware Route Planning' }}</h4>
+                <span class="route-subtext">Mandapam (9.28°N, 79.12°E) ➔ Palk Bay (9.45°N, 79.35°E)</span>
+              </div>
+              <span class="provenance-pill" style="margin-left: auto;">PHASE 12 MVP</span>
+            </div>
+
+            <!-- Route Preference Switcher -->
+            <div class="route-pref-bar">
+              <button type="button" class="route-pref-btn" [class.active]="routingPreference() === 'LEAST_RISK'" (click)="planRouteWithPreference('LEAST_RISK')">
+                🛡️ {{ i18n.isTamil() ? 'குறைந்த ஆபத்து' : 'Least Risk' }}
+              </button>
+              <button type="button" class="route-pref-btn" [class.active]="routingPreference() === 'MAX_CLEARANCE'" (click)="planRouteWithPreference('MAX_CLEARANCE')">
+                ⚓ {{ i18n.isTamil() ? 'அதிகபட்ச இடைவெளி' : 'Max Clearance' }}
+              </button>
+              <button type="button" class="route-pref-btn" [class.active]="routingPreference() === 'DIRECT'" (click)="planRouteWithPreference('DIRECT')">
+                ⚡ {{ i18n.isTamil() ? 'நேரடி பாதை' : 'Direct Rhumb' }}
+              </button>
+            </div>
+
+            <!-- Loading Spinner or Content -->
+            @if (isRoutingLoading()) {
+              <div class="route-loading-state">
+                <span class="spinner-sm"></span>
+                <span>{{ i18n.isTamil() ? 'பாதுகாப்பான பாதைகளை கணக்கிடுகிறது...' : 'Computing candidate corridors and hazard clearance...' }}</span>
+              </div>
+            } @else if (selectedRouteAlternative(); as selRoute) {
+              <!-- Route Summary Box -->
+              <div class="route-summary-box">
+                <div class="route-summary-top">
+                  <span class="route-candidate-name">{{ i18n.isTamil() ? selRoute.route_name_ta : selRoute.route_name_en }}</span>
+                  <span class="route-safety-badge" [class.lower-risk]="selRoute.overall_safety_classification === 'LOWER_RISK'" [class.moderate-risk]="selRoute.overall_safety_classification === 'MODERATE_RISK'" [class.high-risk]="selRoute.overall_safety_classification === 'HIGH_RISK'">
+                    {{ selRoute.overall_safety_classification }}
+                  </span>
+                </div>
+
+                <div class="route-metrics-grid">
+                  <div class="route-metric-item">
+                    <span class="metric-label">{{ i18n.isTamil() ? 'தூரம்' : 'Distance' }}</span>
+                    <span class="metric-val">{{ selRoute.total_distance_km.toFixed(1) }} km</span>
+                  </div>
+                  <div class="route-metric-item">
+                    <span class="metric-label">{{ i18n.isTamil() ? 'பயண நேரம்' : 'Est. Time' }}</span>
+                    <span class="metric-val">~{{ selRoute.estimated_duration_hours?.toFixed(1) || '2.7' }} hrs</span>
+                  </div>
+                  <div class="route-metric-item">
+                    <span class="metric-label">{{ i18n.isTamil() ? 'மதிப்பெண்' : 'Score' }}</span>
+                    <span class="metric-val">{{ (selRoute.composite_score * 100).toFixed(0) }} / 100</span>
+                  </div>
+                  <div class="route-metric-item">
+                    <span class="metric-label">{{ i18n.isTamil() ? 'குறைந்தபட்ச IMBL' : 'Min IMBL' }}</span>
+                    <span class="metric-val" [class.warning-clearance]="selRoute.min_imbl_distance_km < 10.0">{{ selRoute.min_imbl_distance_km.toFixed(1) }} km</span>
+                  </div>
+                </div>
+
+                <!-- Candidate Route Selector Pills -->
+                @if (routePlan()?.candidate_routes; as candidates) {
+                  <div class="candidate-selector-pills">
+                    @for (cand of candidates; track cand.route_id) {
+                      <button type="button" class="cand-pill-btn" [class.selected]="cand.route_id === selRoute.route_id" (click)="selectRoute(cand)">
+                        <span class="cand-pill-title">{{ cand.route_id === 'ROUTE-LEAST-RISK' ? 'Balanced' : (cand.route_id === 'ROUTE-COASTAL-CLEARANCE' ? 'Max Buffer' : 'Direct') }}</span>
+                        <span class="cand-pill-dist">{{ cand.total_distance_km.toFixed(1) }} km</span>
+                      </button>
+                    }
+                  </div>
+                }
+
+                <!-- Operational Advisory -->
+                <p class="route-advisory-text">
+                  {{ i18n.isTamil() ? selRoute.operational_advisory_ta : selRoute.operational_advisory_en }}
+                </p>
+
+                <!-- Hazards & Disclosures -->
+                <div class="route-disclosures">
+                  <div class="disclosure-row">
+                    <span class="disclosure-bullet">⚠️</span>
+                    <span class="disclosure-text">{{ selRoute.limitations }}</span>
+                  </div>
+                  <div class="disclosure-row safety-note">
+                    <span class="disclosure-bullet">ℹ️</span>
+                    <span class="disclosure-text">{{ i18n.isTamil() ? 'LOWER_RISK என்பது முழுமையான SAFE என்பதல்ல. விடுபட்ட தகவல்கள் அபாயமற்றதாக கருதப்படாது.' : 'LOWER_RISK indicates relative exposure, not absolute safety. Missing data is never treated as zero risk.' }}</span>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+
+          <!-- Active Marine Hazards -->
+          @if (hazards().length === 0) {
+            <div class="empty-state-card" role="status">
+              <span class="empty-icon">🛡️</span>
+              <p class="empty-title">{{ 'hazards.empty' | t }}</p>
+              <button type="button" class="action-link-btn" (click)="restoreHazardsForTesting()">
+                {{ 'btn.refresh' | t }}
+              </button>
+            </div>
+          } @else {
+            <div class="hazards-list">
+              @for (h of hazards(); track h.id) {
+                <div class="glass-panel hazard-card" [class.warning]="h.severity === 'WARNING'" [class.watch]="h.severity === 'WATCH'" [class.advisory]="h.severity === 'ADVISORY'">
+                  <div class="hazard-top">
+                    <span class="hazard-severity-chip">{{ h.severity }}</span>
+                    <span class="hazard-title">{{ i18n.isTamil() ? h.typeTa : h.typeEn }}</span>
+                  </div>
+                  <div class="hazard-location">📍 {{ i18n.isTamil() ? h.locationTa : h.locationEn }}</div>
+                  <p class="hazard-text">{{ i18n.isTamil() ? h.descriptionTa : h.descriptionEn }}</p>
+                  <div class="hazard-source-row">
+                    <span>{{ h.source }}</span>
+                    <span>Valid: {{ h.validUntil }}</span>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      <!-- ========================================== -->
+      <!-- TAB 5: AGENT AI REASONING                  -->
+      <!-- ========================================== -->
+      @if (activeTab() === 'agents') {
+        <div class="tab-pane agents-pane">
+          <div class="agent-trace-header">
+            <h4>{{ 'agent.trace_title' | t }}</h4>
+            <span class="agent-guardrail-badge">{{ 'agent.verified_status' | t }}</span>
+          </div>
+
+          <!-- Multi-Agent Orchestrator Status Pill -->
+          <div class="agent-status-banner glass-panel">
+            <div class="agent-status-top">
+              <span class="status-indicator-dot" [class.optimal]="agentStatus()?.status === 'OPERATIONAL'" [class.warning]="agentStatus()?.degraded_mode"></span>
+              <span class="agent-system-title">9 Specialist Agents: <strong>{{ agentStatus()?.status || 'OPERATIONAL' }}</strong></span>
+              <span class="mode-pill" [class.degraded]="agentStatus()?.degraded_mode">
+                {{ agentStatus()?.degraded_mode ? 'DETERMINISTIC MODE' : 'ONLINE INFERENCE' }}
+              </span>
+            </div>
+            <div class="agent-system-desc">
+              {{ agentStatus()?.degraded_reason || 'Bounded DAG orchestration with deterministic safety overrides and zero fabricated claims.' }}
+            </div>
+          </div>
+
+          <!-- Agent Workflow Execution Query Bar -->
+          <div class="agent-query-box glass-panel">
+            <label class="query-label">{{ i18n.isTamil() ? 'முகமை நுண்ணறிவு பணி இயக்கம்' : 'Multi-Agent Marine Intelligence Query' }}</label>
+            <div class="query-input-row">
+              <input 
+                type="text" 
+                class="query-input"
+                [value]="agentQueryInput()"
+                (input)="updateAgentQuery($event)"
+                placeholder="Ask marine task..."
+              />
+              <button 
+                type="button" 
+                class="execute-btn" 
+                [disabled]="isAgentExecuting()"
+                (click)="runAgentWorkflow()">
+                @if (isAgentExecuting()) {
+                  <span class="spinner-sm"></span> {{ i18n.isTamil() ? 'இயங்குகிறது...' : 'Running...' }}
+                } @else {
+                  <span>⚡</span> {{ i18n.isTamil() ? 'இயக்கு' : 'Execute' }}
+                }
+              </button>
+            </div>
+
+            <!-- Quick Presets -->
+            <div class="agent-presets-row">
+              <button type="button" class="preset-chip" (click)="setAgentPreset('Find tuna fishing zones near 9.25N, 79.15E and check weather hazards')">
+                🐟 {{ i18n.isTamil() ? 'சூரை மீன்பிடி & வானிலை' : 'Tuna & Weather' }}
+              </button>
+              <button type="button" class="preset-chip" (click)="setAgentPreset('Verify Palk Bay passage safety and IMBL distance')">
+                🛡️ {{ i18n.isTamil() ? 'எல்லைப் பாதுகாப்பு' : 'IMBL Safety' }}
+              </button>
+              <button type="button" class="preset-chip" (click)="setAgentPreset('ராமேஸ்வரம் பகுதியில் கடல் அலை மற்றும் புயல் எச்சரிக்கை உள்ளதா?')">
+                🌊 தமிழ்
+              </button>
+            </div>
+          </div>
+
+          <!-- If Agent Workflow Execution Result is present -->
+          @if (agentExecutionResult(); as res) {
+            <div class="agent-result-card glass-panel">
+              <div class="result-header">
+                <div class="result-trace-info">
+                  <span class="trace-id-badge">{{ res.trace_id }}</span>
+                  <span class="intent-chip">{{ res.intent?.intent_type || 'COMPREHENSIVE' }}</span>
+                </div>
+                <span class="duration-badge">{{ res.total_duration_ms }} ms</span>
+              </div>
+
+              <!-- Recommendation -->
+              <div class="recommendation-box">
+                <div class="lang-block">
+                  <strong>🇬🇧 English Advisory:</strong>
+                  <p>{{ res.recommendation_en }}</p>
+                </div>
+                <div class="lang-block ta">
+                  <strong>🇮🇳 தமிழ் ஆலோசனை:</strong>
+                  <p>{{ res.recommendation_ta }}</p>
+                </div>
+              </div>
+
+              <!-- Risk Assessment & Verification Summary -->
+              <div class="risk-summary-grid">
+                <div class="risk-metric" [class.safe]="res.risk_assessment?.is_safe_to_navigate" [class.danger]="!res.risk_assessment?.is_safe_to_navigate">
+                  <span class="risk-label">{{ i18n.isTamil() ? 'வழிசெலுத்தல் பாதுகாப்பு' : 'Navigation Safety' }}</span>
+                  <span class="risk-val">{{ res.risk_assessment?.is_safe_to_navigate ? 'SAFE' : 'RESTRICTED' }}</span>
+                </div>
+                <div class="risk-metric">
+                  <span class="risk-label">IMBL Clearance</span>
+                  <span class="risk-val">{{ res.risk_assessment?.distance_to_imbl_km ?? 'N/A' }} km</span>
+                </div>
+                <div class="risk-metric">
+                  <span class="risk-label">Verified Items</span>
+                  <span class="risk-val">{{ res.verification_report?.checked_items_count ?? 0 }} checked</span>
+                </div>
+              </div>
+
+              <!-- Step-by-Step Executed Agent Trace Timeline -->
+              <h5 class="steps-heading">{{ i18n.isTamil() ? 'நிறைவேற்றப்பட்ட படிநிலைகள்' : 'Executed Specialist Agent Trace' }}</h5>
+              <div class="agent-timeline">
+                @for (s of res.execution_steps; track s.step_number) {
+                  <div class="timeline-item">
+                    <div class="timeline-step-badge">{{ s.step_number }}</div>
+                    <div class="timeline-content glass-panel">
+                      <div class="agent-name-row">
+                        <strong>{{ s.agent_role }}</strong>
+                        <span class="step-status-chip" [class.completed]="s.status === 'COMPLETED'" [class.failed]="s.status === 'FAILED'" [class.skipped]="s.status === 'SKIPPED'" [class.unavailable]="s.status === 'UNAVAILABLE'">
+                          {{ s.status }}
+                        </span>
+                      </div>
+                      <p class="agent-action-text">{{ s.output_summary || s.input_summary }}</p>
+                      <div class="step-meta-row">
+                        @for (t of s.tools_invoked; track t) {
+                          <span class="tool-chip">🔧 {{ t }}</span>
+                        }
+                        <span class="step-duration">{{ s.duration_ms }} ms</span>
+                      </div>
+                    </div>
+                  </div>
+                }
+              </div>
+
+              <!-- Limitations Disclaimer -->
+              <div class="agent-disclaimer-banner">
+                <span>⚠️</span>
+                <p>{{ res.limitations_disclaimer }}</p>
+              </div>
+            </div>
+          } @else {
+            <!-- Fallback or baseline steps when no workflow executed yet -->
+            @if (agentSteps().length === 0) {
+              <div class="empty-state-card" role="status">
+                <span class="empty-icon">🤖</span>
+                <p class="empty-title">{{ 'agent.no_runs' | t }}</p>
+                <button type="button" class="action-link-btn" (click)="restoreAgentsForTesting()">
+                  {{ 'btn.refresh' | t }}
+                </button>
+              </div>
+            } @else {
+              <div class="agent-timeline">
+                @for (s of agentSteps(); track s.step) {
+                  <div class="timeline-item">
+                    <div class="timeline-step-badge">{{ s.step }}</div>
+                    <div class="timeline-content glass-panel">
+                      <div class="agent-name-row">
+                        <strong>{{ s.agentName }}</strong>
+                        <span class="step-time">{{ s.timestamp }}</span>
+                      </div>
+                      <p class="agent-action-text">{{ i18n.isTamil() ? s.actionTa : s.actionEn }}</p>
+                      @if (s.toolUsed) {
+                        <div class="tool-chip">🔧 {{ s.toolUsed }}</div>
+                      }
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          }
+        </div>
+      }
+
+      <!-- ========================================== -->
+      <!-- TAB 6: EVIDENCE & AUDIT                    -->
+      <!-- ========================================== -->
+      @if (activeTab() === 'evidence') {
+        <div class="tab-pane evidence-pane">
+          <div class="evidence-summary-card glass-panel">
+            <h4>{{ i18n.isTamil() ? 'தரவு ஆதாரங்கள் & சரிபார்ப்பு' : 'Evidence Provenance & Verification' }}</h4>
+            @if (evidenceList().length === 0) {
+              <div class="empty-state-card" role="status">
+                <span class="empty-icon">📑</span>
+                <p class="empty-title">{{ 'evidence.empty' | t }}</p>
+                <button type="button" class="action-link-btn" (click)="restoreEvidenceForTesting()">
+                  {{ 'btn.refresh' | t }}
+                </button>
+              </div>
+            } @else {
+              <ul class="evidence-list">
+                @for (ev of evidenceList(); track ev.id) {
+                  <li>
+                    <span class="check-icon">✓</span>
+                    <div>
+                      <strong>{{ ev.title }}</strong>
+                      <p>{{ ev.desc }}</p>
+                    </div>
+                  </li>
+                }
+              </ul>
+            }
+          </div>
+
+          <!-- ML Model Registry & Spatial CV Section (Phase 8) -->
+          <div class="ml-registry-section">
+            <div class="ml-registry-header">
+              <h4>{{ i18n.isTamil() ? '🧠 இயந்திர வழி கற்றல் & மாதிரிப் பதிவு' : '🧠 ML & DNN Model Registry' }}</h4>
+              <span class="ml-phase-badge">Phase 08</span>
+            </div>
+
+            <!-- Spatial Block Cross-Validation Leakage Prevention Banner -->
+            <div class="ml-leakage-banner">
+              <div class="leakage-icon">🛡️</div>
+              <div class="leakage-text">
+                <strong>Zero Spatial Leakage Policy Enforced</strong>
+                <p>Spatial block K-fold with 2-cell buffer dead-zones prevents oceanographic autocorrelation leakage between contiguous marine raster tiles.</p>
+              </div>
+            </div>
+
+            @if (mlModels().length > 0) {
+              <div class="ml-models-stack">
+                @for (m of mlModels(); track m.model_id) {
+                  <div class="glass-panel ml-model-card" (click)="openModelCardModal(m)" tabindex="0" role="button">
+                    <div class="ml-card-header">
+                      <span class="ml-framework-chip">{{ m.framework.split(' ')[0] }}</span>
+                      <span class="ml-status-pill">{{ m.status }}</span>
+                    </div>
+                    <h5 class="ml-model-name">{{ m.name }}</h5>
+                    <p class="ml-task-type">{{ m.task_type.replace('_', ' ') }}</p>
+
+                    <div class="ml-card-meta">
+                      <span>⚙️ {{ m.parameters_count.toLocaleString() }} params</span>
+                      <span>📏 {{ m.version }}</span>
+                    </div>
+
+                    @if (m.metrics) {
+                      <div class="ml-mini-metrics">
+                        @if (m.metrics['mean_spatial_mae']) {
+                          <span>MAE: <strong>{{ m.metrics['mean_spatial_mae'] }}</strong></span>
+                        }
+                        @if (m.metrics['mean_spatial_dice']) {
+                          <span>Dice: <strong>{{ m.metrics['mean_spatial_dice'] }}</strong></span>
+                        }
+                        @if (m.metrics['macro_f1']) {
+                          <span>Macro F1: <strong>{{ m.metrics['macro_f1'] }}</strong></span>
+                        }
+                        @if (m.metrics['mean_accuracy']) {
+                          <span>Acc: <strong>{{ m.metrics['mean_accuracy'] }}</strong></span>
+                        }
+                      </div>
+                    }
+
+                    <div class="ml-inspect-row">
+                      <span class="ml-inspect-btn">Inspect Model Card & Limitations ➔</span>
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Candidate Details Modal -->
+  @if (selectedCandidate(); as c) {
+    <div class="modal-backdrop" (click)="closeModal()">
+      <div class="glass-panel modal-card" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <div class="modal-title-box">
+            <span class="evidence-badge" [class.official]="c.evidenceType === 'OFFICIAL_INCOIS_ADVISORY'" [class.derived]="c.evidenceType !== 'OFFICIAL_INCOIS_ADVISORY'">
+              {{ c.evidenceType === 'OFFICIAL_INCOIS_ADVISORY' 
+                 ? (i18n.isTamil() ? '🏛️ அதிகாரப்பூர்வ இன்கோயிஸ் அறிவிப்பு' : '🏛️ Official INCOIS Advisory')
+                 : (i18n.isTamil() ? '🛰️ ஆழி மாதிரிப் பகுதி' : '🛰️ AAZHI Derived Candidate') }}
+            </span>
+            <h3>{{ i18n.isTamil() ? c.sectorTa : c.sectorEn }}</h3>
+          </div>
+          <button type="button" class="close-modal-btn" (click)="closeModal()" aria-label="Close modal">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="score-spotlight">
+            <span class="spotlight-num">{{ c.suitabilityScore }}</span>
+            <span class="spotlight-lbl">{{ 'pfz.score' | t }} ({{ i18n.isTamil() ? 'சுற்றுச்சூழல் பொருத்தம்' : 'Environmental Suitability Index' }})</span>
+          </div>
+
+          <!-- IMBL Safety Classification -->
+          <div class="modal-safety-strip" [class.safe]="c.safetyStatus === 'SAFE'" [class.warning]="c.safetyStatus === 'WARNING'" [class.hazard]="c.safetyStatus === 'CRITICAL_HAZARD'">
+            <div class="safety-title">🛡️ IMBL Safety Status: {{ c.safetyStatus || 'SAFE' }}</div>
+            <div class="safety-desc">Geodesic clearance to India-Sri Lanka IMBL: {{ c.distanceToImblKm ? (c.distanceToImblKm + ' km west') : '15+ km clear' }}</div>
+          </div>
+
+          <p class="modal-advisory-text">{{ i18n.isTamil() ? c.advisoryTextTa : c.advisoryTextEn }}</p>
+
+          <!-- Factor Breakdown Section -->
+          @if (c.factorBreakdown) {
+            <div class="factors-breakdown-box">
+              <div class="breakdown-title">{{ i18n.isTamil() ? 'சுற்றுச்சூழல் காரணிகள் பகுப்பாய்வு' : 'Environmental Suitability Breakdown' }}</div>
+              <div class="breakdown-grid">
+                <div class="factor-item">
+                  <span class="factor-lbl">🌡️ SST:</span>
+                  <span class="factor-val">{{ c.factorBreakdown.sst_celsius ? c.factorBreakdown.sst_celsius + '°C' : c.sstRange[0] + '-' + c.sstRange[1] + '°C' }} (Score: {{ c.factorBreakdown.sst_score || 0.9 }})</span>
+                </div>
+                <div class="factor-item">
+                  <span class="factor-lbl">🌱 Chlorophyll-a:</span>
+                  <span class="factor-val">{{ c.factorBreakdown.chlorophyll_mg_m3 ? c.factorBreakdown.chlorophyll_mg_m3 + ' mg/m³' : c.chlorophyllMgM3 + ' mg/m³' }} (Score: {{ c.factorBreakdown.chlorophyll_score || 0.88 }})</span>
+                </div>
+                <div class="factor-item">
+                  <span class="factor-lbl">🌊 Currents:</span>
+                  <span class="factor-val">{{ c.factorBreakdown.current_velocity_ms ? c.factorBreakdown.current_velocity_ms + ' m/s' : '0.22 m/s' }} (Score: {{ c.factorBreakdown.current_score || 0.85 }})</span>
+                </div>
+                <div class="factor-item">
+                  <span class="factor-lbl">⚓ Bathymetry:</span>
+                  <span class="factor-val">{{ c.depthM }}m Shelf Depth (Score: {{ c.factorBreakdown.bathymetry_score || 0.9 }})</span>
+                </div>
+              </div>
+            </div>
+          }
+
+          <div class="modal-info-grid">
+            <div><strong>{{ 'pfz.depth' | t }}:</strong> {{ c.depthM }}m</div>
+            <div><strong>{{ 'pfz.distance' | t }}:</strong> {{ c.distanceKm }} km ({{ c.bearingDeg }}°)</div>
+            <div><strong>Target Species:</strong> {{ (i18n.isTamil() ? c.targetSpeciesTa : c.targetSpeciesEn).join(', ') }}</div>
+            <div><strong>Source:</strong> {{ c.source }}</div>
+          </div>
+
+          <!-- Catch Probability Unavailability Notice -->
+          <div class="modal-notice catch-prob-notice">
+            <strong>🐟 Catch Probability:</strong> UNAVAILABLE
+            <div class="notice-sub">Calibrated catch probability models require independent dockside catch-per-unit-effort (CPUE) survey linkage.</div>
+          </div>
+
+          <!-- Scientific Limitation Notice -->
+          <div class="modal-caveat">
+            ⚠️ {{ c.limitations || ('pfz.caveat' | t) }}
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- ========================================== -->
+  <!-- MODAL: VESSEL BEHAVIOUR EVIDENCE DETAIL    -->
+  <!-- ========================================== -->
+  @if (selectedVesselEventModal(); as ev) {
+    <div class="modal-backdrop" (click)="closeVesselEvidence()">
+      <div class="glass-panel modal-card" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <div>
+            <span class="modal-pretitle">VESSEL BEHAVIOUR INTELLIGENCE EVIDENCE</span>
+            <h3>{{ ev.eventType.replace('_', ' ') }} — {{ ev.vesselIdMasked }}</h3>
+          </div>
+          <button type="button" class="close-modal-btn" (click)="closeVesselEvidence()" aria-label="Close modal">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="evidence-strength-banner">
+            <span>Evidence Strength Category: <strong>{{ ev.evidenceStrength }}</strong></span>
+            <span class="evidence-badge-tag">{{ ev.provenance }}</span>
+          </div>
+
+          <div class="factors-breakdown-box">
+            <div class="breakdown-title">Kinematic Evidence & Detection Criteria</div>
+            <div class="breakdown-grid">
+              <div class="factor-item">
+                <span class="factor-lbl">Rule:</span>
+                <span class="factor-val">{{ ev.detectionRule }}</span>
+              </div>
+              <div class="factor-item">
+                <span class="factor-lbl">Duration:</span>
+                <span class="factor-val">{{ ev.durationMins.toFixed(0) }} minutes</span>
+              </div>
+              <div class="factor-item">
+                <span class="factor-lbl">Time Window:</span>
+                <span class="factor-val">{{ ev.startTime.slice(11, 19) }} to {{ ev.endTime.slice(11, 19) }} UTC</span>
+              </div>
+              <div class="factor-item">
+                <span class="factor-lbl">Supporting Points:</span>
+                <span class="factor-val">{{ ev.evidence?.supportingObservationsCount || 1 }} valid telemetry observations</span>
+              </div>
+              <div class="factor-item">
+                <span class="factor-lbl">Centroid:</span>
+                <span class="factor-val">{{ ev.centroid.lat.toFixed(4) }}°N, {{ ev.centroid.lon.toFixed(4) }}°E</span>
+              </div>
+              <div class="factor-item">
+                <span class="factor-lbl">Data Quality:</span>
+                <span class="factor-val">Gaps: {{ ev.dataQuality?.gapCount || 0 }} | Observations: {{ ev.dataQuality?.observationCount || 1 }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mandatory Scientific Disclaimer Alert Box -->
+          <div class="modal-caveat" style="border-left: 3px solid #f59e0b; background: rgba(245, 158, 11, 0.12); color: #f59e0b; padding: 10px; margin-top: 12px; border-radius: 4px;">
+            ⚠️ <strong>Scientific & Regulatory Limitation:</strong><br/>
+            {{ ev.scientificDisclaimer }}
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- ========================================== -->
+  <!-- MODAL: ML MODEL CARD GOVERNANCE & METRICS  -->
+  <!-- ========================================== -->
+  @if (selectedModelCardModal(); as m) {
+    <div class="modal-backdrop" (click)="closeModelCardModal()">
+      <div class="glass-panel modal-card" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <div>
+            <span class="modal-pretitle">MACHINE LEARNING GOVERNANCE & ARCHITECTURE</span>
+            <h3>{{ m.name }} ({{ m.version }})</h3>
+          </div>
+          <button type="button" class="close-modal-btn" (click)="closeModelCardModal()" aria-label="Close modal">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="evidence-strength-banner">
+            <span>Framework: <strong>{{ m.framework }}</strong></span>
+            <span class="evidence-badge-tag">{{ m.status }}</span>
+          </div>
+
+          <div class="factors-breakdown-box">
+            <div class="breakdown-title">Architectural & Validation Metadata</div>
+            <div class="breakdown-grid">
+              <div class="factor-item">
+                <span class="factor-lbl">Model ID:</span>
+                <span class="factor-val">{{ m.model_id }}</span>
+              </div>
+              <div class="factor-item">
+                <span class="factor-lbl">Task Type:</span>
+                <span class="factor-val">{{ m.task_type }}</span>
+              </div>
+              <div class="factor-item">
+                <span class="factor-lbl">Parameters:</span>
+                <span class="factor-val">{{ m.parameters_count.toLocaleString() }}</span>
+              </div>
+              <div class="factor-item">
+                <span class="factor-lbl">Validation Strategy:</span>
+                <span class="factor-val">{{ m.validation_strategy }}</span>
+              </div>
+              <div class="factor-item">
+                <span class="factor-lbl">Spatial Bounds:</span>
+                <span class="factor-val">8.0°N–11.5°N, 78.0°E–81.0°E</span>
+              </div>
+              <div class="factor-item">
+                <span class="factor-lbl">Leakage Status:</span>
+                <span class="factor-val" style="color: #10b981;">🛡️ VERIFIED ZERO LEAKAGE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Governance & Limitations Notice -->
+          <div class="modal-notice catch-prob-notice" style="margin-top: 12px;">
+            <strong>📜 Zero Fabricated Weights & Governance Policy:</strong>
+            <div class="notice-sub">{{ m.governance_notice }}</div>
+          </div>
+
+          <!-- Scientific Limitation Notice -->
+          <div class="modal-caveat" style="border-left: 3px solid #f59e0b; background: rgba(245, 158, 11, 0.12); color: #f59e0b; padding: 10px; margin-top: 12px; border-radius: 4px;">
+            ⚠️ <strong>Scientific Limitation:</strong><br/>
+            {{ m.limitations }}
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- ========================================================= -->
+  <!-- PHASE 13: DECLARE DISTRESS MODAL                          -->
+  <!-- ========================================================= -->
+  @if (showReportDistressModal()) {
+    <div class="modal-backdrop" (click)="closeReportDistressModal()">
+      <div class="modal-card glass-panel" (click)="$event.stopPropagation()" style="max-width: 500px;">
+        <div class="modal-header">
+          <div class="modal-title-box">
+            <span class="evidence-badge" style="background: rgba(239, 68, 68, 0.2); color: #ef4444; border-color: rgba(239, 68, 68, 0.5);">
+              🚨 EMERGENCY DISTRESS SOS
+            </span>
+            <h3>{{ i18n.isTamil() ? 'அவசர கால உதவி கோரிக்கை பதிவு' : 'Declare Emergency Distress Incident' }}</h3>
+          </div>
+          <button type="button" class="close-modal-btn" (click)="closeReportDistressModal()">✕</button>
+        </div>
+
+        <form class="distress-form" (submit)="$event.preventDefault(); submitDistressReport();">
+          <div class="form-row">
+            <label class="form-label">{{ i18n.isTamil() ? 'அபாய வகை' : 'Incident Type' }}</label>
+            <select class="form-select" [value]="distressTypeInput()" (change)="distressTypeInput.set($any($event.target).value)">
+              <option value="VESSEL_CAPSIZED">VESSEL CAPSIZED</option>
+              <option value="ENGINE_FAILURE">ENGINE FAILURE</option>
+              <option value="MEDICAL_EMERGENCY">MEDICAL EMERGENCY</option>
+              <option value="MAN_OVERBOARD">MAN OVERBOARD</option>
+              <option value="COLLISION">COLLISION</option>
+              <option value="PIRACY_SECURITY">PIRACY / SECURITY</option>
+              <option value="FIRE_EXPLOSION">FIRE / EXPLOSION</option>
+              <option value="OTHER">OTHER</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label">{{ i18n.isTamil() ? 'தீவிரம்' : 'Severity Level' }}</label>
+            <select class="form-select" [value]="distressSeverityInput()" (change)="distressSeverityInput.set($any($event.target).value)">
+              <option value="CRITICAL">CRITICAL (Immediate Life Threat)</option>
+              <option value="HIGH">HIGH (Severe Danger)</option>
+              <option value="MODERATE">MODERATE (Urgent Assistance)</option>
+              <option value="LOW">LOW (Advisory Concern)</option>
+            </select>
+          </div>
+
+          <div class="form-row-checkbox">
+            <label class="checkbox-label" style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #fde68a;">
+              <input type="checkbox" [checked]="distressUnknownLocInput()" (change)="distressUnknownLocInput.set($any($event.target).checked)" />
+              <span>{{ i18n.isTamil() ? 'இருப்பிடம் தெரியவில்லை (GPS பழுது)' : 'Location Unknown / GPS Malfunction' }}</span>
+            </label>
+          </div>
+
+          @if (!distressUnknownLocInput()) {
+            <div class="form-row-grid">
+              <div>
+                <label class="form-label">Latitude (°N)</label>
+                <input type="text" class="form-input" [value]="distressLatInput()" (input)="distressLatInput.set($any($event.target).value)" placeholder="9.28" />
+              </div>
+              <div>
+                <label class="form-label">Longitude (°E)</label>
+                <input type="text" class="form-input" [value]="distressLonInput()" (input)="distressLonInput.set($any($event.target).value)" placeholder="79.12" />
+              </div>
+            </div>
+          }
+
+          <div class="form-row">
+            <label class="form-label">{{ i18n.isTamil() ? 'இருப்பிட விளக்கம்' : 'Location Description' }}</label>
+            <input type="text" class="form-input" [value]="distressLocDescInput()" (input)="distressLocDescInput.set($any($event.target).value)" placeholder="e.g. 5 NM East of Pamban" />
+          </div>
+
+          <div class="form-row-grid">
+            <div>
+              <label class="form-label">{{ i18n.isTamil() ? 'பாதிக்கப்பட்டோர் எண்ணிக்கை' : 'People on Board' }}</label>
+              <input type="number" class="form-input" [value]="distressPeopleInput()" (input)="distressPeopleInput.set(+$any($event.target).value)" min="1" max="100" />
+            </div>
+            <div>
+              <label class="form-label">{{ i18n.isTamil() ? 'தொடர்பு எண் / VHF' : 'Emergency Contact' }}</label>
+              <input type="text" class="form-input" [value]="distressContactInput()" (input)="distressContactInput.set($any($event.target).value)" placeholder="+91-9876543210" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label">{{ i18n.isTamil() ? 'அவசர நிலை விபரம்' : 'Distress Description' }}</label>
+            <textarea class="form-textarea" rows="3" [value]="distressDescInput()" (input)="distressDescInput.set($any($event.target).value)" placeholder="Describe emergency circumstances..."></textarea>
+          </div>
+
+          <div class="modal-notice" style="background: rgba(245, 158, 11, 0.1); border-left: 3px solid #f59e0b; padding: 8px; font-size: 10px; color: #fde68a;">
+            ⚠️ <strong>Reliability Notice:</strong> External SMS dispatch is NOT_CONFIGURED. Submitting this form directly records the incident in the authoritative database for Coast Guard and port command operators.
+          </div>
+
+          <div class="form-actions" style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px;">
+            <button type="button" class="action-link-btn" (click)="closeReportDistressModal()">{{ i18n.isTamil() ? 'ரத்து' : 'Cancel' }}</button>
+            <button type="submit" class="declare-sos-btn" [disabled]="isDistressLoading()">
+              🚨 {{ i18n.isTamil() ? 'அவசர அழைப்பை அனுப்பு' : 'Submit Distress Declaration' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</aside>
+

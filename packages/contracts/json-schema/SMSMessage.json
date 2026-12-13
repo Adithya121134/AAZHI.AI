@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aazhi.gov.in/schemas/v1/SMSMessage.json",
+  "title": "SMSMessage",
+  "description": "Bidirectional SMS communication payload for alerts, queries, and emergency SOS.",
+  "type": "object",
+  "required": [
+    "internal_id",
+    "direction",
+    "sender_masked",
+    "recipient_masked",
+    "message_type",
+    "timestamp",
+    "processing_status",
+    "retry_count"
+  ],
+  "properties": {
+    "internal_id": { "type": "string" },
+    "provider_id": { "type": "string" },
+    "direction": { "type": "string", "enum": ["INBOUND", "OUTBOUND"] },
+    "sender_masked": {
+      "type": "string",
+      "description": "Masked MSISDN (e.g. +91-XXXXX-98765) to protect user identity"
+    },
+    "recipient_masked": {
+      "type": "string",
+      "description": "Masked MSISDN for privacy preservation"
+    },
+    "message_type": {
+      "type": "string",
+      "enum": ["HAZARD_ALERT", "PFZ_QUERY", "IMBL_WARNING", "EMERGENCY_SOS", "BROADCAST"]
+    },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "processing_status": {
+      "type": "string",
+      "enum": ["ACCEPTED", "QUEUED", "SUBMITTED", "SENT", "DELIVERED", "FAILED", "RETRYING", "UNKNOWN", "NOT_CONFIGURED"]
+    },
+    "provider_delivery_status": { "type": "string" },
+    "retry_count": { "type": "integer", "minimum": 0 },
+    "correlation_id": { "type": "string" },
+    "incident_id": { "type": "string" },
+    "message_body": { "type": "string" },
+    "command": {
+      "type": "string",
+      "enum": ["HELP", "STATUS", "DISTRESS", "UNKNOWN"]
+    }
+  },
+  "additionalProperties": false
+}

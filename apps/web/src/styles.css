@@ -1,0 +1,112 @@
+/* ==============================================================================
+   AAZHI Glassmorphism Maritime Design System Tokens
+   ============================================================================== */
+
+@import 'leaflet/dist/leaflet.css';
+
+:root {
+  /* Color Palette */
+  --bg-abyssal: #050b14;
+  --bg-deep-navy: #0a192f;
+  --bg-surface-glass: rgba(10, 25, 47, 0.75);
+  --bg-surface-glass-hover: rgba(15, 35, 65, 0.85);
+
+  /* Illumination & Accents */
+  --cyan-glow: #00f2fe;
+  --cyan-subtle: rgba(0, 242, 254, 0.35);
+  --cyan-border: rgba(0, 242, 254, 0.18);
+  --blue-accent: #4facfe;
+  
+  /* Status Semantics */
+  --hazard-danger: #ff4757;
+  --hazard-warning: #ffa502;
+  --status-safe: #2ed573;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  /* Typography & Layout (Tamil Unicode Compatible) */
+  --font-family: 'Mukta Malar', 'Noto Sans Tamil', 'Latha', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --backdrop-blur: blur(16px);
+  --panel-radius: 12px;
+  --card-radius: 8px;
+}
+
+/* Reduced Transparency / Accessibility Fallback */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --bg-surface-glass: #0a192f;
+    --bg-surface-glass-hover: #112240;
+    --backdrop-blur: none;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-abyssal);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(circle at 15% 20%, rgba(0, 242, 254, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(79, 172, 254, 0.04) 0%, transparent 40%);
+}
+
+/* Accessible Focus Outlines */
+:focus-visible {
+  outline: 2px solid var(--cyan-glow);
+  outline-offset: 2px;
+}
+
+/* Glassmorphism Panel Utility */
+.glass-panel {
+  background: var(--bg-surface-glass);
+  backdrop-filter: var(--backdrop-blur);
+  -webkit-backdrop-filter: var(--backdrop-blur);
+  border: 1px solid var(--cyan-border);
+  border-radius: var(--panel-radius);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-panel:hover {
+  border-color: var(--cyan-subtle);
+}
+
+/* Custom Leaflet Dark Glass Popup Theming */
+.leaflet-popup-content-wrapper {
+  background: rgba(10, 25, 47, 0.95) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--cyan-border) !important;
+  backdrop-filter: blur(12px) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6) !important;
+}
+
+.leaflet-popup-tip {
+  background: rgba(10, 25, 47, 0.95) !important;
+  border: 1px solid var(--cyan-border) !important;
+}
+
+.leaflet-popup-close-button {
+  color: var(--text-secondary) !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: var(--cyan-glow) !important;
+}

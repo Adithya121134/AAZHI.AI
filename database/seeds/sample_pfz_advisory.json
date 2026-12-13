@@ -1,0 +1,26 @@
+{
+  "source": "INCOIS (Indian National Centre for Ocean Information Services), MoES",
+  "product": "Potential Fishing Zone Advisory (PFZ)",
+  "retrieval_status": "SYNTHETIC_TEST_FIXTURE",
+  "retrieved_at": "2026-10-18T06:00:00Z",
+  "valid_from": "2026-10-18T06:00:00Z",
+  "valid_until": "2026-10-19T18:00:00Z",
+  "spatial_resolution": "1 km grid / Sector polygon",
+  "geographic_coverage": "Tamil Nadu Coast (Palk Bay, Gulf of Mannar)",
+  "licensing": "Non-commercial Research & Validation Fixture",
+  "advisories": [
+    {
+      "id": "FIXTURE-TN-01",
+      "sector": "Mandapam South",
+      "landing_center": "Mandapam",
+      "bearing_deg": 145,
+      "distance_km": 18.5,
+      "center_lat": 9.125,
+      "center_lon": 79.280,
+      "features": ["Thermal Front", "Chlorophyll Gradient Upwelling"],
+      "sst_range_celsius": [28.2, 28.9],
+      "chlorophyll_mg_m3": 1.45,
+      "target_species": ["Sardines", "Mackerel", "Tuna"]
+    }
+  ]
+}

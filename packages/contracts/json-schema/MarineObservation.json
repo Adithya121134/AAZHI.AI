@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aazhi.gov.in/schemas/v1/MarineObservation.json",
+  "title": "MarineObservation",
+  "description": "Earth Observation satellite raster, gridded, or in-situ oceanographic observation.",
+  "type": "object",
+  "required": [
+    "observation_id",
+    "source_id",
+    "observation_timestamp",
+    "retrieval_timestamp",
+    "geometry",
+    "variables",
+    "quality_flags"
+  ],
+  "properties": {
+    "observation_id": { "type": "string" },
+    "source_id": { "type": "string", "enum": ["INCOIS", "ISRO_VEDAS", "NOAA_CRW", "MODIS_AQUA", "IMD", "OCEANSAT_3", "OPEN_METEO_MARINE", "COPERNICUS_MARINE", "MOSDAC_ISRO"] },
+    "dataset_id": { "type": "string" },
+    "observation_timestamp": { "type": "string", "format": "date-time" },
+    "retrieval_timestamp": { "type": "string", "format": "date-time" },
+    "geometry": {
+      "type": "object",
+      "required": ["type", "coordinates"],
+      "properties": {
+        "type": { "type": "string", "enum": ["Point", "LineString", "Polygon", "MultiPolygon"] },
+        "coordinates": { "type": "array" }
+      }
+    },
+    "variables": {
+      "type": "object",
+      "properties": {
+        "sst_celsius": { "type": "number", "minimum": -2.0, "maximum": 45.0 },
+        "chlorophyll_mg_m3": { "type": "number", "minimum": 0.0, "maximum": 100.0 },
+        "salinity_psu": { "type": "number", "minimum": 0.0, "maximum": 50.0 },
+        "current_u_ms": { "type": "number" },
+        "current_v_ms": { "type": "number" },
+        "current_velocity_ms": { "type": "number" },
+        "current_direction_deg": { "type": "number" },
+        "wave_height_m": { "type": "number", "minimum": 0.0, "maximum": 30.0 },
+        "wave_period_s": { "type": "number" },
+        "wave_direction_deg": { "type": "number" },
+        "wind_wave_height_m": { "type": "number" }
+      }
+    },
+    "quality_flags": {
+      "type": "object",
+      "required": ["cloud_mask", "confidence"],
+      "properties": {
+        "cloud_mask": { "type": "integer", "enum": [0, 1, 2] },
+        "confidence": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] }
+      }
+    },
+    "spatial_resolution": { "type": "string" },
+    "freshness_status": { "type": "string", "enum": ["LIVE", "CACHED", "STALE", "DEMO", "UNAVAILABLE"] },
+    "provenance": { "type": "object" },
+    "limitations": { "type": "string" }
+  },
+  "additionalProperties": false
+}

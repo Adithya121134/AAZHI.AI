@@ -1,0 +1,14 @@
+<div class="command-center-layout">
+  <!-- Primary Map Workspace -->
+  <section class="map-primary-section" aria-label="Marine Command Map">
+    <app-marine-map 
+      [sidebarCollapsed]="sidebarCollapsed()" 
+      [intelligencePanelOpen]="intelligencePanelOpen()">
+    </app-marine-map>
+  </section>
+
+  <!-- Contextual Intelligence Drawer (Right Side) -->
+  <section class="intelligence-secondary-section" aria-label="Contextual Intelligence">
+    <app-intelligence-panel></app-intelligence-panel>
+  </section>
+</div>

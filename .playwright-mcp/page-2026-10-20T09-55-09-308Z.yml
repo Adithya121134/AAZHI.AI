@@ -1,0 +1,340 @@
+- generic [ref=f12e3]:
+  - banner [ref=f12e4]:
+    - generic [ref=f12e5]:
+      - generic [aria-hidden] [ref=f12e6]: ஆழி
+      - generic [ref=f12e7]:
+        - heading "AAZHI (ஆழி)" [level=1] [ref=f12e8]
+        - paragraph [ref=f12e9]: Agentic Marine Intelligence & Safety Platform
+    - generic [ref=f12e10]:
+      - status [ref=f12e11]:
+        - generic [ref=f12e13]: healthy
+      - button "தமிழுக்கு மாறவும்" [ref=f12e14] [cursor=pointer]:
+        - generic [ref=f12e15]: தமிழ்
+        - generic [ref=f12e16]: /
+        - generic [ref=f12e17]: English
+      - button "🔑 Sign In" [ref=f12e18] [cursor=pointer]
+  - navigation "Main Navigation" [ref=f12e19]:
+    - link "Marine Overview" [ref=f12e20] [cursor=pointer]:
+      - /url: /dashboard
+      - generic [aria-hidden] [ref=f12e21]: 📊
+    - link "Fishing Zones (PFZ)" [ref=f12e23] [cursor=pointer]:
+      - /url: /fishing-zones
+      - generic [aria-hidden] [ref=f12e24]: 🐟
+    - link "Vessel Behaviour" [ref=f12e26] [cursor=pointer]:
+      - /url: /vessel-behaviour
+      - generic [aria-hidden] [ref=f12e27]: 🚤
+    - link "Weather & Hazards" [ref=f12e29] [cursor=pointer]:
+      - /url: /ocean-intel
+      - generic [aria-hidden] [ref=f12e30]: 🌊
+    - link "Risk Assessment" [ref=f12e32] [cursor=pointer]:
+      - /url: /risk-assessment
+      - generic [aria-hidden] [ref=f12e33]: ⚠️
+    - link "Border Intelligence (IMBL)" [ref=f12e35] [cursor=pointer]:
+      - /url: /border-intelligence
+      - generic [aria-hidden] [ref=f12e36]: 🛡️
+    - link "Route & Missions" [ref=f12e38] [cursor=pointer]:
+      - /url: /route-planner
+      - generic [aria-hidden] [ref=f12e39]: 🧭
+    - link "Distress & SOS" [ref=f12e41] [cursor=pointer]:
+      - /url: /emergency
+      - generic [aria-hidden] [ref=f12e42]: 🚨
+    - link "Agent AI Activity" [ref=f12e44] [cursor=pointer]:
+      - /url: /agent-activity
+      - generic [aria-hidden] [ref=f12e45]: 🤖
+    - link "Evidence & Audit" [ref=f12e47] [cursor=pointer]:
+      - /url: /evidence-explanations
+      - generic [aria-hidden] [ref=f12e48]: 📑
+    - link "Notifications" [ref=f12e50] [cursor=pointer]:
+      - /url: /notifications
+      - generic [aria-hidden] [ref=f12e51]: 🔔
+    - link "Data Sources" [ref=f12e53] [cursor=pointer]:
+      - /url: /data-sources
+      - generic [aria-hidden] [ref=f12e54]: 🛰️
+    - link "Settings" [ref=f12e56] [cursor=pointer]:
+      - /url: /settings
+      - generic [aria-hidden] [ref=f12e57]: ⚙️
+  - main [ref=f12e59]:
+    - generic [ref=f12e61]:
+      - region "Marine Command Map" [ref=f12e62]:
+        - generic [ref=f12e64]:
+          - generic "Interactive Marine GIS Map" [ref=f12e65]:
+            - generic:
+              - generic:
+                - img:
+                  - generic:
+                    - generic [ref=f12e66] [cursor=pointer]
+                    - generic [ref=f12e67] [cursor=pointer]
+                    - generic [ref=f12e68] [cursor=pointer]
+                    - generic [ref=f12e69] [cursor=pointer]
+                    - generic [ref=f12e70] [cursor=pointer]
+                    - generic [ref=f12e71] [cursor=pointer]
+                    - generic [ref=f12e72] [cursor=pointer]
+                    - generic [ref=f12e73] [cursor=pointer]
+                    - generic [ref=f12e74] [cursor=pointer]
+                    - generic [ref=f12e75] [cursor=pointer]
+                    - generic [ref=f12e76] [cursor=pointer]
+                    - generic [ref=f12e77] [cursor=pointer]
+                    - generic [ref=f12e78] [cursor=pointer]
+                    - generic [ref=f12e79] [cursor=pointer]
+                    - generic [ref=f12e80] [cursor=pointer]
+                    - generic [ref=f12e81] [cursor=pointer]
+                    - generic [ref=f12e82] [cursor=pointer]
+                    - generic [ref=f12e83] [cursor=pointer]
+              - generic:
+                - button "88" [ref=f12e84] [cursor=pointer]
+                - button "81" [ref=f12e86] [cursor=pointer]
+                - button "74" [ref=f12e88] [cursor=pointer]
+                - button [ref=f12e90] [cursor=pointer]
+                - button [ref=f12e92] [cursor=pointer]
+                - button [ref=f12e94] [cursor=pointer]
+                - button [ref=f12e96] [cursor=pointer]
+                - button "0.18m/s" [ref=f12e98] [cursor=pointer]
+                - button "0.22m/s" [ref=f12e103] [cursor=pointer]
+                - button "0.15m/s" [ref=f12e108] [cursor=pointer]
+            - generic [ref=f12e113]:
+              - link "Leaflet" [ref=f12e114] [cursor=pointer]:
+                - /url: https://leafletjs.com
+              - text: "| Tiles © Esri — Esri, DeLorme, NAVTEQ"
+          - generic [ref=f12e119]:
+            - status [ref=f12e120]:
+              - generic [ref=f12e121]: ℹ️
+              - generic [ref=f12e122]: Rendering authoritative boundary and validated marine fixtures. Live satellite stream activates when configured.
+            - status [ref=f12e123]:
+              - generic [ref=f12e125]: LIVE (Open-Meteo / ECMWF)
+            - radiogroup "Observation Time Window" [ref=f12e126]:
+              - radio "Latest" [checked] [ref=f12e127] [cursor=pointer]
+              - radio "Last 6 Hours" [ref=f12e128] [cursor=pointer]
+              - radio "Last 24 Hours" [ref=f12e129] [cursor=pointer]
+              - radio "Last 48 Hours" [ref=f12e130] [cursor=pointer]
+              - radio "Last 7 Days" [ref=f12e131] [cursor=pointer]
+          - generic "Marine Layer Controls" [ref=f12e132]:
+            - generic [ref=f12e133]:
+              - button "🛰️ Marine Layers (10)" [ref=f12e134] [cursor=pointer]:
+                - generic [ref=f12e135]: 🛰️
+                - generic [ref=f12e136]: Marine Layers
+                - generic [ref=f12e137]: (10)
+              - generic [ref=f12e138]:
+                - button "Reset Layers" [ref=f12e139] [cursor=pointer]: ↺
+                - button "▲" [expanded] [ref=f12e140] [cursor=pointer]
+            - generic [ref=f12e141]:
+              - button "All Layers" [ref=f12e142] [cursor=pointer]
+              - button "Oceanography" [ref=f12e143] [cursor=pointer]
+              - button "Maritime Safety" [ref=f12e144] [cursor=pointer]
+              - button "Fleet Tracking" [ref=f12e145] [cursor=pointer]
+              - button "Marine Environment" [ref=f12e146] [cursor=pointer]
+            - textbox "Search layers..." [ref=f12e148]
+            - group [ref=f12e149]:
+              - generic [ref=f12e150]:
+                - generic [ref=f12e151]:
+                  - button "Marine Conditions (Waves & Swell)" [pressed] [ref=f12e152] [cursor=pointer]
+                  - generic [ref=f12e155]:
+                    - generic [ref=f12e156]: AVAILABLE
+                    - button "Layer Details" [ref=f12e157] [cursor=pointer]: ℹ
+                - generic [ref=f12e158]:
+                  - generic [ref=f12e159]: "Opacity:"
+                  - slider "conditions opacity" [ref=f12e160] [cursor=pointer]: "1"
+                  - generic [ref=f12e161]: 100%
+              - generic [ref=f12e162]:
+                - generic [ref=f12e163]:
+                  - button "Ocean Currents & Drift Vectors" [pressed] [ref=f12e164] [cursor=pointer]
+                  - generic [ref=f12e167]:
+                    - generic [ref=f12e168]: AVAILABLE
+                    - button "Layer Details" [ref=f12e169] [cursor=pointer]: ℹ
+                - generic [ref=f12e170]:
+                  - generic [ref=f12e171]: "Opacity:"
+                  - slider "currents opacity" [ref=f12e172] [cursor=pointer]: "1"
+                  - generic [ref=f12e173]: 100%
+              - generic [ref=f12e174]:
+                - generic [ref=f12e175]:
+                  - button "Potential Fishing Zones (PFZ)" [pressed] [ref=f12e176] [cursor=pointer]
+                  - generic [ref=f12e179]:
+                    - generic [ref=f12e180]: CACHED_ONLY
+                    - button "Layer Details" [ref=f12e181] [cursor=pointer]: ℹ
+                - generic [ref=f12e182]:
+                  - generic [ref=f12e183]: "Opacity:"
+                  - slider "pfz opacity" [ref=f12e184] [cursor=pointer]: "0.85"
+                  - generic [ref=f12e185]: 85%
+              - generic [ref=f12e186]:
+                - generic [ref=f12e187]:
+                  - button "India - Sri Lanka IMBL & 5km Buffer" [pressed] [ref=f12e188] [cursor=pointer]
+                  - generic [ref=f12e191]:
+                    - generic [ref=f12e192]: AVAILABLE
+                    - button "Layer Details" [ref=f12e193] [cursor=pointer]: ℹ
+                - generic [ref=f12e194]:
+                  - generic [ref=f12e195]: "Opacity:"
+                  - slider "boundary opacity" [ref=f12e196] [cursor=pointer]: "1"
+                  - generic [ref=f12e197]: 100%
+              - generic [ref=f12e198]:
+                - generic [ref=f12e199]:
+                  - button "Sea Surface Temperature Stations" [pressed] [ref=f12e200] [cursor=pointer]
+                  - generic [ref=f12e203]:
+                    - generic [ref=f12e204]: CACHED_ONLY
+                    - button "Layer Details" [ref=f12e205] [cursor=pointer]: ℹ
+                - generic [ref=f12e206]:
+                  - generic [ref=f12e207]: "Opacity:"
+                  - slider "sst opacity" [ref=f12e208] [cursor=pointer]: "0.8"
+                  - generic [ref=f12e209]: 80%
+              - generic [ref=f12e210]:
+                - generic [ref=f12e211]:
+                  - button "Chlorophyll-a Bloom Observations" [pressed] [ref=f12e212] [cursor=pointer]
+                  - generic [ref=f12e215]:
+                    - generic [ref=f12e216]: CACHED_ONLY
+                    - button "Layer Details" [ref=f12e217] [cursor=pointer]: ℹ
+                - generic [ref=f12e218]:
+                  - generic [ref=f12e219]: "Opacity:"
+                  - slider "chlorophyll opacity" [ref=f12e220] [cursor=pointer]: "0.8"
+                  - generic [ref=f12e221]: 80%
+              - generic [ref=f12e222]:
+                - generic [ref=f12e223]:
+                  - button "Vessel Telemetry & Activity Grid" [pressed] [ref=f12e224] [cursor=pointer]
+                  - generic [ref=f12e227]:
+                    - generic [ref=f12e228]: AVAILABLE
+                    - button "Layer Details" [ref=f12e229] [cursor=pointer]: ℹ
+                - generic [ref=f12e230]:
+                  - generic [ref=f12e231]: "Opacity:"
+                  - slider "vessels opacity" [ref=f12e232] [cursor=pointer]: "1"
+                  - generic [ref=f12e233]: 100%
+              - generic [ref=f12e234]:
+                - generic [ref=f12e235]:
+                  - button "Marine Hazards & Early Warnings" [pressed] [ref=f12e236] [cursor=pointer]
+                  - generic [ref=f12e239]:
+                    - generic [ref=f12e240]: AVAILABLE
+                    - button "Layer Details" [ref=f12e241] [cursor=pointer]: ℹ
+                - generic [ref=f12e242]:
+                  - generic [ref=f12e243]: "Opacity:"
+                  - slider "hazards opacity" [ref=f12e244] [cursor=pointer]: "0.85"
+                  - generic [ref=f12e245]: 85%
+              - generic [ref=f12e246]:
+                - generic [ref=f12e247]:
+                  - button "Bathymetric Depth Contours" [pressed] [ref=f12e248] [cursor=pointer]
+                  - generic [ref=f12e251]:
+                    - generic [ref=f12e252]: AVAILABLE
+                    - button "Layer Details" [ref=f12e253] [cursor=pointer]: ℹ
+                - generic [ref=f12e254]:
+                  - generic [ref=f12e255]: "Opacity:"
+                  - slider "bathymetry opacity" [ref=f12e256] [cursor=pointer]: "0.7"
+                  - generic [ref=f12e257]: 70%
+              - generic [ref=f12e258]:
+                - generic [ref=f12e259]:
+                  - button "Dark Maritime Basemap Canvas" [pressed] [ref=f12e260] [cursor=pointer]
+                  - generic [ref=f12e263]:
+                    - generic [ref=f12e264]: AVAILABLE
+                    - button "Layer Details" [ref=f12e265] [cursor=pointer]: ℹ
+                - generic [ref=f12e266]:
+                  - generic [ref=f12e267]: "Opacity:"
+                  - slider "basemap opacity" [ref=f12e268] [cursor=pointer]: "1"
+                  - generic [ref=f12e269]: 100%
+          - generic [ref=f12e270]:
+            - button "Zoom In" [ref=f12e271] [cursor=pointer]:
+              - generic [ref=f12e272]: +
+            - button "Zoom Out" [ref=f12e273] [cursor=pointer]:
+              - generic [ref=f12e274]: −
+            - button "Reset Map View" [ref=f12e275] [cursor=pointer]:
+              - generic [ref=f12e276]: 🎯
+            - button "Fit Bounds to Data" [ref=f12e277] [cursor=pointer]:
+              - generic [ref=f12e278]: ⛶
+          - generic "Map Legend" [ref=f12e279]:
+            - button "📋 Map Legend ▲" [ref=f12e280] [cursor=pointer]:
+              - generic [ref=f12e281]:
+                - generic [ref=f12e282]: 📋
+                - generic [ref=f12e283]: Map Legend
+              - button "▲" [ref=f12e284]
+            - generic [ref=f12e285]:
+              - generic [ref=f12e286]: Marine Conditions (Waves & Currents) (Waves & Swell)
+              - generic [ref=f12e289]: Ocean Currents & Drift (Flow Direction & Speed)
+              - generic [ref=f12e292]: PFZ Candidate Zones (Suitability 0-100)
+              - generic [ref=f12e295]: India-Sri Lanka IMBL (1974/1976 Treaties)
+              - generic [ref=f12e298]: 5 km Geofence Warning Buffer Corridor
+              - generic [ref=f12e301]: Vessel (Fishing Pattern Activity)
+              - generic [ref=f12e304]: Vessel (Transit Navigation Channel)
+              - generic [ref=f12e307]: Bathymetry Contours (10m, 20m, 50m, 100m)
+      - region "Contextual Intelligence" [ref=f12e344]:
+        - complementary "Marine Intelligence Panel" [ref=f12e346]:
+          - generic [ref=f12e347]:
+            - generic [ref=f12e348]:
+              - generic [ref=f12e349]: 🧭
+              - heading "PFZ Candidates" [level=2] [ref=f12e350]
+            - button "▶" [expanded] [ref=f12e351] [cursor=pointer]
+          - tablist [ref=f12e352]:
+            - tab "🐟 PFZ" [selected] [ref=f12e353] [cursor=pointer]:
+              - generic [ref=f12e354]: 🐟
+              - generic [ref=f12e355]: PFZ
+            - tab "🌊 Ocean" [ref=f12e356] [cursor=pointer]:
+              - generic [ref=f12e357]: 🌊
+              - generic [ref=f12e358]: Ocean
+            - tab "🚤 Fleet" [ref=f12e359] [cursor=pointer]:
+              - generic [ref=f12e360]: 🚤
+              - generic [ref=f12e361]: Fleet
+            - tab "⚠️ Alerts" [ref=f12e362] [cursor=pointer]:
+              - generic [ref=f12e363]: ⚠️
+              - generic [ref=f12e364]: Alerts
+            - tab "🤖 AI" [ref=f12e365] [cursor=pointer]:
+              - generic [ref=f12e366]: 🤖
+              - generic [ref=f12e367]: AI
+            - tab "📑 Audit" [ref=f12e368] [cursor=pointer]:
+              - generic [ref=f12e369]: 📑
+              - generic [ref=f12e370]: Audit
+          - generic [ref=f12e372]:
+            - generic [ref=f12e373]:
+              - generic [ref=f12e374]: ℹ️
+              - paragraph [ref=f12e375]: Score denotes environmental suitability (thermal & chlorophyll gradients), not guaranteed catch volume.
+            - generic [ref=f12e376]:
+              - button "Mandapam South-East" [ref=f12e377] [cursor=pointer]:
+                - generic [ref=f12e378]:
+                  - generic [ref=f12e379]: "#1"
+                  - generic [ref=f12e380]: Mandapam South-East
+                  - generic [ref=f12e381]: "0.88"
+                - generic [ref=f12e382]:
+                  - generic [ref=f12e383]: ⚓ Mandapam Fish Landing Centre
+                  - generic [ref=f12e384]: 🧭 18.5 km (145°)
+                  - generic [ref=f12e385]: 🌊 22m
+                - generic [ref=f12e386]:
+                  - generic [ref=f12e387]: Sardines
+                  - generic [ref=f12e388]: Mackerel
+                  - generic [ref=f12e389]: Tuna
+                  - generic [ref=f12e390]: Carangids
+                - generic [ref=f12e391]:
+                  - generic [ref=f12e392]: ✦ Thermal Front
+                  - generic [ref=f12e393]: ✦ Chlorophyll-a Plume Upwelling
+                - generic [ref=f12e394]:
+                  - generic [ref=f12e395]: INCOIS PFZ Advisory Bulletin
+                  - generic [ref=f12e396]: 2026-10-18
+              - button "Thoothukudi Offshore" [ref=f12e397] [cursor=pointer]:
+                - generic [ref=f12e398]:
+                  - generic [ref=f12e399]: "#2"
+                  - generic [ref=f12e400]: Thoothukudi Offshore
+                  - generic [ref=f12e401]: "0.81"
+                - generic [ref=f12e402]:
+                  - generic [ref=f12e403]: ⚓ Thoothukudi New Fishing Harbour
+                  - generic [ref=f12e404]: 🧭 28 km (110°)
+                  - generic [ref=f12e405]: 🌊 45m
+                - generic [ref=f12e406]:
+                  - generic [ref=f12e407]: Seer Fish
+                  - generic [ref=f12e408]: Ribbon Fish
+                  - generic [ref=f12e409]: Yellowfin Tuna
+                - generic [ref=f12e410]:
+                  - generic [ref=f12e411]: ✦ Cyclonic Eddy Periphery
+                  - generic [ref=f12e412]: ✦ Shelf-Edge Upwelling
+                - generic [ref=f12e413]:
+                  - generic [ref=f12e414]: INCOIS PFZ Advisory Bulletin
+                  - generic [ref=f12e415]: 2026-10-18
+              - button "Nagapattinam Shelf" [ref=f12e416] [cursor=pointer]:
+                - generic [ref=f12e417]:
+                  - generic [ref=f12e418]: "#3"
+                  - generic [ref=f12e419]: Nagapattinam Shelf
+                  - generic [ref=f12e420]: "0.74"
+                - generic [ref=f12e421]:
+                  - generic [ref=f12e422]: ⚓ Nagapattinam Port Jetty
+                  - generic [ref=f12e423]: 🧭 22 km (85°)
+                  - generic [ref=f12e424]: 🌊 35m
+                - generic [ref=f12e425]:
+                  - generic [ref=f12e426]: Pomfret
+                  - generic [ref=f12e427]: Hilsa
+                  - generic [ref=f12e428]: Snapper
+                - generic [ref=f12e429]: ✦ Chlorophyll Front Plume
+                - generic [ref=f12e431]:
+                  - generic [ref=f12e432]: INCOIS PFZ Advisory Bulletin
+                  - generic [ref=f12e433]: 2026-10-18
+  - contentinfo [ref=f12e434]:
+    - paragraph [ref=f12e435]: "Smart India Hackathon 2026 — Space Technology | Problem Statement: SIH26176 | Team Techno Titans"
+    - paragraph [ref=f12e436]: Phase 3 Backend, PostgreSQL/PostGIS, Authentication & Audit Layer Active

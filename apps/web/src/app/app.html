@@ -1,0 +1,198 @@
+<div class="app-container">
+  <!-- Top Glassmorphism Navigation Bar -->
+  <header class="glass-panel nav-header" role="banner">
+    <div class="brand-section">
+      <div class="logo-badge" aria-hidden="true">ஆழி</div>
+      <div>
+        <h1 class="brand-title">{{ 'app.title' | t }}</h1>
+        <p class="brand-subtitle">{{ 'app.subtitle' | t }}</p>
+      </div>
+    </div>
+
+    <!-- Status, Language & Auth Section -->
+    <div class="header-status">
+      <!-- Real API Connection & Offline Status Indicator (Phase 15) -->
+      <div 
+        class="status-indicator" 
+        [class.online]="api.isConnected() && connectivity.connectionState() === 'ONLINE'" 
+        [class.offline]="!api.isConnected() || connectivity.connectionState() === 'OFFLINE' || connectivity.connectionState() === 'CACHE_AVAILABLE'"
+        role="status"
+        aria-live="polite"
+        [title]="'Network: ' + connectivity.connectionState() + ' | Cached: ' + connectivity.cachedCount() + ' | Pending: ' + connectivity.pendingCount()">
+        <span class="status-dot"></span>
+        <span class="status-text">{{ api.serviceStatus() }}</span>
+        @if (connectivity.connectionState() !== 'ONLINE') {
+          <span class="conn-state-tag">{{ connectivity.connectionState() }}</span>
+        }
+      </div>
+
+      <!-- One-Click Bilingual Switcher -->
+      <button 
+        type="button" 
+        class="lang-switch-btn" 
+        (click)="toggleLanguage()"
+        [attr.aria-label]="i18n.isTamil() ? 'Switch to English' : 'தமிழுக்கு மாறவும்'">
+        <span [class.active-lang]="i18n.isTamil()">தமிழ்</span>
+        <span class="divider">/</span>
+        <span [class.active-lang]="!i18n.isTamil()">English</span>
+      </button>
+
+      <!-- Authentication Section -->
+      @if (auth.isAuthenticated() && auth.currentUser(); as user) {
+        <div class="user-chip-container">
+          <div class="user-badge" [attr.data-role]="user.role">
+            <span class="user-role-icon">
+              @switch (user.role) {
+                @case ('FISHERMAN') { 🐟 }
+                @case ('RESEARCHER') { 🔬 }
+                @case ('AUTHORITY') { 🛡️ }
+                @case ('ADMIN') { ⚡ }
+                @default { 👤 }
+              }
+            </span>
+            <div class="user-meta">
+              <span class="user-name">{{ user.fullName }}</span>
+              <span class="user-role-label">{{ user.role }}</span>
+            </div>
+          </div>
+          <button 
+            type="button" 
+            class="auth-action-btn logout-btn" 
+            (click)="handleLogout()" 
+            title="Sign Out">
+            <span>{{ 'auth.logout' | t }}</span>
+          </button>
+        </div>
+      } @else {
+        <button 
+          type="button" 
+          class="auth-action-btn login-btn" 
+          (click)="openLoginModal()">
+          <span>🔑 {{ 'auth.login' | t }}</span>
+        </button>
+      }
+    </div>
+  </header>
+
+  <!-- Navigation Bar -->
+  <nav class="glass-panel nav-bar" aria-label="Main Navigation">
+    @for (link of navLinks; track link.path) {
+      <a [routerLink]="link.path" routerLinkActive="active-link" class="nav-item">
+        <span class="nav-icon" aria-hidden="true">{{ link.icon }}</span>
+        <span>{{ link.labelKey | t }}</span>
+      </a>
+    }
+  </nav>
+
+  <!-- Main Routing Viewport -->
+  <main class="content-viewport" id="main-content" role="main">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Platform Footer -->
+  <footer class="glass-panel footer-bar" role="contentinfo">
+    <p>{{ 'app.hackathon' | t }} | Problem Statement: SIH26176 | Team Techno Titans</p>
+    <p class="footer-note">Phase 3 Backend, PostgreSQL/PostGIS, Authentication & Audit Layer Active</p>
+  </footer>
+
+  <!-- Glassmorphic Login Modal -->
+  @if (loginModalOpen()) {
+    <div class="modal-backdrop" (click)="closeLoginModal()">
+      <div class="glass-panel modal-card" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-header">
+          <div class="modal-title-group">
+            <h2 id="modal-title" class="modal-title">{{ 'auth.login_title' | t }}</h2>
+            <p class="modal-desc">{{ 'auth.login_desc' | t }}</p>
+          </div>
+          <button type="button" class="modal-close-btn" (click)="closeLoginModal()" aria-label="Close Modal">&times;</button>
+        </div>
+
+        <!-- Quick Role Selector Presets -->
+        <div class="role-preset-section">
+          <label class="preset-label">{{ 'auth.quick_select' | t }}</label>
+          <div class="preset-chips">
+            <button 
+              type="button" 
+              class="preset-chip" 
+              [class.selected]="loginEmail() === 'fisherman@aazhi.gov.in'"
+              (click)="selectPresetRole('FISHERMAN')">
+              🐟 {{ 'auth.role_fisherman' | t }}
+            </button>
+            <button 
+              type="button" 
+              class="preset-chip" 
+              [class.selected]="loginEmail() === 'researcher@aazhi.gov.in'"
+              (click)="selectPresetRole('RESEARCHER')">
+              🔬 {{ 'auth.role_researcher' | t }}
+            </button>
+            <button 
+              type="button" 
+              class="preset-chip" 
+              [class.selected]="loginEmail() === 'authority@aazhi.gov.in'"
+              (click)="selectPresetRole('AUTHORITY')">
+              🛡️ {{ 'auth.role_authority' | t }}
+            </button>
+            <button 
+              type="button" 
+              class="preset-chip" 
+              [class.selected]="loginEmail() === 'admin@aazhi.gov.in'"
+              (click)="selectPresetRole('ADMIN')">
+              ⚡ {{ 'auth.role_admin' | t }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Login Form -->
+        <form (ngSubmit)="submitLogin()" class="login-form">
+          @if (auth.authError(); as errorMsg) {
+            <div class="auth-error-banner" role="alert">
+              ⚠️ {{ errorMsg }}
+            </div>
+          }
+
+          <div class="form-group">
+            <label for="login-email" class="form-label">{{ 'auth.email' | t }}</label>
+            <input 
+              id="login-email"
+              type="email" 
+              class="form-input" 
+              [value]="loginEmail()" 
+              (input)="updateEmail($event)" 
+              required 
+              autocomplete="username"
+              placeholder="operator@aazhi.gov.in" />
+          </div>
+
+          <div class="form-group">
+            <label for="login-password" class="form-label">{{ 'auth.password' | t }}</label>
+            <input 
+              id="login-password"
+              type="password" 
+              class="form-input" 
+              [value]="loginPassword()" 
+              (input)="updatePassword($event)" 
+              required 
+              autocomplete="current-password"
+              placeholder="••••••••" />
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn-cancel" (click)="closeLoginModal()">
+              {{ 'common.close' | t }}
+            </button>
+            <button 
+              type="submit" 
+              class="btn-submit" 
+              [disabled]="auth.isLoading()">
+              @if (auth.isLoading()) {
+                <span class="spinner-small"></span> Authenticating...
+              } @else {
+                {{ 'auth.sign_in_btn' | t }}
+              }
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,34 @@
+{
+  "name": "aazhi-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AAZHI (ஆழி) — Agentic Marine Intelligence & Safety Platform (SIH26176)",
+  "workspaces": [
+    "apps/*",
+    "services/api",
+    "packages/*"
+  ],
+  "scripts": {
+    "build:api": "npm --workspace=services/api run build",
+    "build:web": "npm --workspace=apps/web run build",
+    "build": "npm run build:api && npm run build:web",
+    "test:api": "npm --workspace=services/api run test",
+    "test:ai": ".\\.venv\\Scripts\\pytest services/ai/tests",
+    "test": "npm run test:api && npm run test:ai",
+    "lint:api": "npm --workspace=services/api run lint",
+    "start:api": "npm --workspace=services/api run start",
+    "start:web": "npm --workspace=apps/web run start"
+  },
+  "keywords": [
+    "marine-intelligence",
+    "oceanography",
+    "potential-fishing-zones",
+    "agentic-ai",
+    "langgraph",
+    "maritime-safety",
+    "postgis",
+    "angular"
+  ],
+  "author": "Techno Titans — Smart India Hackathon 2026",
+  "license": "MIT"
+}
